@@ -79,24 +79,23 @@ const HorizontalWork = ({ setSelectedProject }) => {
       const mob = window.innerWidth < 768;
       setIsMobile(mob);
       if (deviceView === 'mobile') {
-        const cardW = mob ? Math.min(window.innerWidth * 0.84, 205) : 260;
-        const gap = mob ? 20 : 42;
+        const cardW = mob ? 152 : 196;
+        const gap = mob ? 14 : 32;
         const padding = (window.innerWidth - cardW) / 2;
         const distance = 4 * (cardW + gap);
         setMetrics({ cardWidth: cardW, gap, distance, padding });
       } else {
         if (mob) {
-          const cardW = window.innerWidth * 0.92;
-          const gap = 16;
+          const cardW = Math.round(Math.min(340, window.innerWidth * 0.88));
+          const gap = 14;
           const padding = (window.innerWidth - cardW) / 2;
           const distance = 4 * (cardW + gap);
           setMetrics({ cardWidth: cardW, gap, distance, padding });
         } else {
-          // Generously sized, cinematic 16:10 MacBook display mockup that comfortably respects navbar and vertical bounds
-          const availableScreenH = Math.max(360, window.innerHeight - 255);
-          const maxWByHeight = availableScreenH * 1.6;
-          const cardW = Math.round(Math.min(1000, Math.max(680, Math.min(window.innerWidth * 0.72, maxWByHeight))));
-          const gap = 40;
+          // Perfectly proportioned 16:10 MacBook display mockup with comfortable vertical margins
+          const maxScreenH = Math.min(360, Math.max(260, window.innerHeight - 310));
+          const cardW = Math.round(Math.min(640, Math.max(480, maxScreenH * 1.6)));
+          const gap = 36;
           const padding = (window.innerWidth - cardW) / 2;
           const distance = 4 * (cardW + gap);
           setMetrics({ cardWidth: cardW, gap, distance, padding });
@@ -175,8 +174,8 @@ const HorizontalWork = ({ setSelectedProject }) => {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'flex-start',
-        paddingTop: isMobile ? '78px' : '96px',
-        paddingBottom: isMobile ? '8px' : '16px',
+        paddingTop: isMobile ? '68px' : '82px',
+        paddingBottom: isMobile ? '8px' : '14px',
         boxSizing: 'border-box',
         overflow: 'hidden',
         zIndex: 1
@@ -184,36 +183,94 @@ const HorizontalWork = ({ setSelectedProject }) => {
         {/* Showcase Header */}
         <div style={{
           width: '100%',
-          maxWidth: isMobile ? '92%' : (deviceView === 'mobile' ? 'min(92%, 1160px)' : `${metrics.cardWidth}px`),
+          maxWidth: isMobile ? '92%' : 'min(92%, 980px)',
           margin: '0 auto',
           display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
           marginBottom: isMobile ? '0.55rem' : '0.85rem',
           zIndex: 10,
-          gap: '0.5rem'
+          gap: isMobile ? '0.45rem' : '1rem'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.3rem 0.8rem',
-              borderRadius: '100px',
-              backgroundColor: 'rgba(172, 88, 233, 0.1)',
-              border: '1px solid rgba(172, 88, 233, 0.25)',
-              color: '#7C3AED',
-              fontSize: isMobile ? '0.68rem' : '0.74rem',
-              fontWeight: 800,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase'
-            }}>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#7C3AED', display: 'inline-block' }} />
-              Featured Work
-            </span>
-            <span style={{ fontSize: isMobile ? '0.72rem' : '0.8rem', color: '#6b7280', fontWeight: 700, letterSpacing: '0.04em' }}>
-              0{activeIndex + 1} <span style={{ opacity: 0.4 }}>/ 0{topFeatured.length}</span>
-            </span>
+          {/* Top Row on Mobile: Featured Work badge on Left, Prev/Next on Right */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            width: isMobile ? '100%' : 'auto',
+            gap: '0.75rem',
+            flexShrink: 0
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.32rem 0.8rem',
+                borderRadius: '100px',
+                backgroundColor: 'rgba(172, 88, 233, 0.1)',
+                border: '1px solid rgba(172, 88, 233, 0.25)',
+                color: '#7C3AED',
+                fontSize: isMobile ? '0.66rem' : '0.74rem',
+                fontWeight: 800,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#7C3AED', display: 'inline-block' }} />
+                Featured Work
+              </span>
+              <span style={{
+                fontSize: isMobile ? '0.72rem' : '0.82rem',
+                color: '#6b7280',
+                fontWeight: 700,
+                letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}>
+                0{activeIndex + 1} <span style={{ opacity: 0.4 }}>/ 0{topFeatured.length}</span>
+              </span>
+            </div>
+
+            {/* Mobile Arrows in Row 1 */}
+            {isMobile && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
+                <button
+                  onClick={() => scrollToCard(Math.max(0, activeIndex - 1))}
+                  disabled={activeIndex === 0}
+                  aria-label="Previous project"
+                  style={{
+                    width: '32px', height: '32px',
+                    borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
+                    backgroundColor: activeIndex === 0 ? 'rgba(0,0,0,0.02)' : '#ffffff',
+                    color: activeIndex === 0 ? '#9ca3af' : '#0f1015',
+                    cursor: activeIndex === 0 ? 'not-allowed' : 'pointer',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    transition: 'all 0.2s ease', opacity: activeIndex === 0 ? 0.35 : 1
+                  }}
+                >
+                  <ChevronLeft size={16} strokeWidth={2.4} />
+                </button>
+                <button
+                  onClick={() => scrollToCard(Math.min(topFeatured.length - 1, activeIndex + 1))}
+                  disabled={activeIndex === topFeatured.length - 1}
+                  aria-label="Next project"
+                  style={{
+                    width: '32px', height: '32px',
+                    borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
+                    backgroundColor: activeIndex === topFeatured.length - 1 ? 'rgba(0,0,0,0.02)' : '#ffffff',
+                    color: activeIndex === topFeatured.length - 1 ? '#9ca3af' : '#0f1015',
+                    cursor: activeIndex === topFeatured.length - 1 ? 'not-allowed' : 'pointer',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    transition: 'all 0.2s ease', opacity: activeIndex === topFeatured.length - 1 ? 0.35 : 1
+                  }}
+                >
+                  <ChevronRight size={16} strokeWidth={2.4} />
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Device Mockup Toggle (Desktop Screen 🖥️ vs Phone Dummy 📱) */}
@@ -225,7 +282,9 @@ const HorizontalWork = ({ setSelectedProject }) => {
             backgroundColor: '#f1f5f9',
             border: '1px solid rgba(0,0,0,0.08)',
             gap: '2px',
-            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.04)'
+            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.04)',
+            alignSelf: isMobile ? 'center' : 'auto',
+            flexShrink: 0
           }}>
             <button
               type="button"
@@ -234,13 +293,15 @@ const HorizontalWork = ({ setSelectedProject }) => {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
-                padding: isMobile ? '4px 9px' : '5px 13px',
+                gap: '6px',
+                padding: isMobile ? '4px 10px' : '6px 14px',
                 borderRadius: '100px',
                 border: 'none',
                 cursor: 'pointer',
-                fontSize: isMobile ? '0.68rem' : '0.74rem',
+                fontSize: isMobile ? '0.7rem' : '0.75rem',
                 fontWeight: 700,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 backgroundColor: deviceView === 'desktop' ? '#0f172a' : 'transparent',
                 color: deviceView === 'desktop' ? '#ffffff' : '#64748b',
                 boxShadow: deviceView === 'desktop' ? '0 2px 8px rgba(15,23,42,0.2)' : 'none',
@@ -257,13 +318,15 @@ const HorizontalWork = ({ setSelectedProject }) => {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px',
-                padding: isMobile ? '4px 9px' : '5px 13px',
+                gap: '6px',
+                padding: isMobile ? '4px 10px' : '6px 14px',
                 borderRadius: '100px',
                 border: 'none',
                 cursor: 'pointer',
-                fontSize: isMobile ? '0.68rem' : '0.74rem',
+                fontSize: isMobile ? '0.7rem' : '0.75rem',
                 fontWeight: 700,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 backgroundColor: deviceView === 'mobile' ? '#7C3AED' : 'transparent',
                 color: deviceView === 'mobile' ? '#ffffff' : '#64748b',
                 boxShadow: deviceView === 'mobile' ? '0 2px 8px rgba(124,58,237,0.3)' : 'none',
@@ -271,44 +334,47 @@ const HorizontalWork = ({ setSelectedProject }) => {
               }}
             >
               <Smartphone size={isMobile ? 12 : 14} strokeWidth={2.4} />
-              <span>Phone Dummy</span>
+              <span>{isMobile ? 'Phone' : 'Phone Dummy'}</span>
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <button
-              onClick={() => scrollToCard(Math.max(0, activeIndex - 1))}
-              disabled={activeIndex === 0}
-              aria-label="Previous project"
-              style={{
-                width: isMobile ? '34px' : '38px', height: isMobile ? '34px' : '38px',
-                borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
-                backgroundColor: activeIndex === 0 ? 'rgba(0,0,0,0.02)' : '#ffffff',
-                color: activeIndex === 0 ? '#9ca3af' : '#0f1015',
-                cursor: activeIndex === 0 ? 'not-allowed' : 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                transition: 'all 0.2s ease', opacity: activeIndex === 0 ? 0.35 : 1
-              }}
-            >
-              <ChevronLeft size={isMobile ? 18 : 20} strokeWidth={2.4} />
-            </button>
-            <button
-              onClick={() => scrollToCard(Math.min(topFeatured.length - 1, activeIndex + 1))}
-              disabled={activeIndex === topFeatured.length - 1}
-              aria-label="Next project"
-              style={{
-                width: isMobile ? '34px' : '38px', height: isMobile ? '34px' : '38px',
-                borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
-                backgroundColor: activeIndex === topFeatured.length - 1 ? 'rgba(0,0,0,0.02)' : '#ffffff',
-                color: activeIndex === topFeatured.length - 1 ? '#9ca3af' : '#0f1015',
-                cursor: activeIndex === topFeatured.length - 1 ? 'not-allowed' : 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                transition: 'all 0.2s ease', opacity: activeIndex === topFeatured.length - 1 ? 0.35 : 1
-              }}
-            >
-              <ChevronRight size={isMobile ? 18 : 20} strokeWidth={2.4} />
-            </button>
-          </div>
+          {/* Desktop Only: Arrows on right */}
+          {!isMobile && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+              <button
+                onClick={() => scrollToCard(Math.max(0, activeIndex - 1))}
+                disabled={activeIndex === 0}
+                aria-label="Previous project"
+                style={{
+                  width: '34px', height: '34px',
+                  borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
+                  backgroundColor: activeIndex === 0 ? 'rgba(0,0,0,0.02)' : '#ffffff',
+                  color: activeIndex === 0 ? '#9ca3af' : '#0f1015',
+                  cursor: activeIndex === 0 ? 'not-allowed' : 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  transition: 'all 0.2s ease', opacity: activeIndex === 0 ? 0.35 : 1
+                }}
+              >
+                <ChevronLeft size={18} strokeWidth={2.4} />
+              </button>
+              <button
+                onClick={() => scrollToCard(Math.min(topFeatured.length - 1, activeIndex + 1))}
+                disabled={activeIndex === topFeatured.length - 1}
+                aria-label="Next project"
+                style={{
+                  width: '34px', height: '34px',
+                  borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
+                  backgroundColor: activeIndex === topFeatured.length - 1 ? 'rgba(0,0,0,0.02)' : '#ffffff',
+                  color: activeIndex === topFeatured.length - 1 ? '#9ca3af' : '#0f1015',
+                  cursor: activeIndex === topFeatured.length - 1 ? 'not-allowed' : 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  transition: 'all 0.2s ease', opacity: activeIndex === topFeatured.length - 1 ? 0.35 : 1
+                }}
+              >
+                <ChevronRight size={18} strokeWidth={2.4} />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Horizontal Motion Track — GPU-composited translate only */}
@@ -332,12 +398,12 @@ const HorizontalWork = ({ setSelectedProject }) => {
 
             // Exact scaling math for responsive desktop preview inside MacBook screen
             const DESKTOP_REF_W = 1280;
-            const desktopInnerW = Math.max(320, metrics.cardWidth - 6);
-            const desktopScale = Math.min(1, desktopInnerW / DESKTOP_REF_W);
+            const desktopInnerW = Math.max(280, metrics.cardWidth - 5);
+            const desktopScale = desktopInnerW / DESKTOP_REF_W;
 
             // Exact scaling math for phone dummy
             const PHONE_REF_W = 375;
-            const phoneInnerW = isMobile ? 170 : 218;
+            const phoneInnerW = isMobile ? 142 : 174;
             const phoneScale = phoneInnerW / PHONE_REF_W;
 
             return (
@@ -364,7 +430,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     width: '100%',
-                    paddingTop: '0.25rem'
+                    paddingTop: '0.15rem'
                   }}>
                     {/* Realistic iPhone Chassis with Side Buttons */}
                     <div style={{
@@ -373,25 +439,25 @@ const HorizontalWork = ({ setSelectedProject }) => {
                       alignItems: 'center',
                       justifyContent: 'center'
                     }}>
-                      {/* Left Side Buttons: Mute Switch, Volume Up, Volume Down */}
-                      <div style={{ position: 'absolute', left: '-4px', top: '22%', width: '3px', height: '16px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
-                      <div style={{ position: 'absolute', left: '-4px', top: '30%', width: '3px', height: '32px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
-                      <div style={{ position: 'absolute', left: '-4px', top: '40%', width: '3px', height: '32px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
+                      {/* Left Side Buttons */}
+                      <div style={{ position: 'absolute', left: '-3.5px', top: '22%', width: '2.5px', height: '14px', backgroundColor: '#64748b', borderRadius: '2px 0 0 2px' }} />
+                      <div style={{ position: 'absolute', left: '-3.5px', top: '30%', width: '2.5px', height: '28px', backgroundColor: '#64748b', borderRadius: '2px 0 0 2px' }} />
+                      <div style={{ position: 'absolute', left: '-3.5px', top: '40%', width: '2.5px', height: '28px', backgroundColor: '#64748b', borderRadius: '2px 0 0 2px' }} />
 
-                      {/* Right Side Button: Power Button */}
-                      <div style={{ position: 'absolute', right: '-4px', top: '32%', width: '3px', height: '45px', backgroundColor: '#64748b', borderRadius: '0 3px 3px 0' }} />
+                      {/* Right Side Button */}
+                      <div style={{ position: 'absolute', right: '-3.5px', top: '32%', width: '2.5px', height: '38px', backgroundColor: '#64748b', borderRadius: '0 2px 2px 0' }} />
 
-                      {/* Phone Body (Enhanced Size: 440px desktop / 350px mobile) */}
+                      {/* Phone Body (Reduced Height: 360px desktop / 295px mobile) */}
                       <div style={{
                         position: 'relative',
-                        height: isMobile ? '350px' : '440px',
-                        width: isMobile ? '176px' : '224px',
-                        borderRadius: isMobile ? '30px' : '36px',
+                        height: isMobile ? '295px' : '360px',
+                        width: isMobile ? '148px' : '180px',
+                        borderRadius: isMobile ? '24px' : '30px',
                         backgroundColor: '#000000',
-                        border: '3px solid #718096',
+                        border: '2.5px solid #718096',
                         boxShadow: isCurrent 
-                          ? '0 0 0 3px #1e293b, 0 28px 70px -15px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.18)' 
-                          : '0 0 0 2px #334155, 0 14px 32px -10px rgba(0,0,0,0.25)',
+                          ? '0 0 0 2.5px #1e293b, 0 24px 60px -12px rgba(0,0,0,0.45), 0 6px 16px rgba(0,0,0,0.16)' 
+                          : '0 0 0 2px #334155, 0 12px 28px -8px rgba(0,0,0,0.22)',
                         display: 'flex',
                         flexDirection: 'column',
                         overflow: 'hidden',
@@ -401,7 +467,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         <div style={{
                           position: 'relative',
                           backgroundColor: '#000000',
-                          paddingTop: '4px',
+                          paddingTop: '3px',
                           paddingBottom: '2px',
                           zIndex: 30
                         }}>
@@ -409,24 +475,24 @@ const HorizontalWork = ({ setSelectedProject }) => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
-                            padding: '3px 14px 0',
-                            fontSize: '10px',
+                            padding: '2px 10px 0',
+                            fontSize: '9px',
                             fontWeight: 700,
                             color: '#ffffff',
                             fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif'
                           }}>
                             <span>9:09</span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1px', height: '8px' }}>
-                                <span style={{ width: '2px', height: '2.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
-                                <span style={{ width: '2px', height: '4.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
-                                <span style={{ width: '2px', height: '6.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
-                                <span style={{ width: '2px', height: '8px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1px', height: '7px' }}>
+                                <span style={{ width: '1.5px', height: '2px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '1.5px', height: '3.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '1.5px', height: '5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '1.5px', height: '6.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
                               </div>
-                              <span style={{ fontSize: '8px', fontWeight: 800, letterSpacing: '0.04em' }}>5G</span>
+                              <span style={{ fontSize: '7.5px', fontWeight: 800, letterSpacing: '0.04em' }}>5G</span>
                               <div style={{
-                                width: '15px',
-                                height: '8px',
+                                width: '13px',
+                                height: '7px',
                                 border: '1px solid rgba(255,255,255,0.85)',
                                 borderRadius: '2px',
                                 padding: '1px',
@@ -445,21 +511,21 @@ const HorizontalWork = ({ setSelectedProject }) => {
                             top: 0,
                             left: '50%',
                             transform: 'translateX(-50%)',
-                            width: '92px',
-                            height: '18px',
+                            width: isMobile ? '68px' : '76px',
+                            height: '14px',
                             backgroundColor: '#000000',
-                            borderRadius: '0 0 12px 12px',
+                            borderRadius: '0 0 10px 10px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             zIndex: 35
                           }}>
-                            <div style={{ width: '28px', height: '2.5px', backgroundColor: '#1c1c1e', borderRadius: '2px' }} />
+                            <div style={{ width: '24px', height: '2px', backgroundColor: '#1c1c1e', borderRadius: '2px' }} />
                             <div style={{
                               position: 'absolute',
-                              right: '18px',
-                              width: '5.5px',
-                              height: '5.5px',
+                              right: '14px',
+                              width: '4.5px',
+                              height: '4.5px',
                               borderRadius: '50%',
                               backgroundColor: '#0c1b29',
                               border: '1px solid #1e293b'
@@ -480,7 +546,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                             src={project.image?.src || project.image}
                             alt={`${project.title} Phone Preview`}
                             fill
-                            sizes="320px"
+                            sizes="280px"
                             style={{ objectFit: 'cover', objectPosition: 'center top' }}
                             priority={i <= 1}
                           />
@@ -496,7 +562,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                               onLoad={() => {
                                 setTimeout(() => {
                                   setLoadedIframes(prev => ({ ...prev, [`mobile-${project.id}`]: true }));
-                                }, 120);
+                                }, 450);
                               }}
                               style={{
                                 position: 'absolute',
@@ -512,9 +578,9 @@ const HorizontalWork = ({ setSelectedProject }) => {
                                 overflowX: 'hidden',
                                 scrollbarWidth: 'none',
                                 msOverflowStyle: 'none',
-                                backgroundColor: 'transparent',
+                                backgroundColor: '#0a0a0f',
                                 opacity: loadedIframes[`mobile-${project.id}`] ? 1 : 0,
-                                transition: 'opacity 0.3s ease',
+                                transition: 'opacity 0.4s ease',
                                 pointerEvents: isScrolling ? 'none' : 'auto'
                               }}
                               loading="eager"
@@ -526,55 +592,55 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         <div style={{
                           backgroundColor: '#1c1c1e',
                           borderTop: '1px solid rgba(255,255,255,0.08)',
-                          paddingTop: '5px',
-                          paddingBottom: '3px',
+                          paddingTop: '4px',
+                          paddingBottom: '2px',
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: '3px',
+                          gap: '2px',
                           zIndex: 30,
                           position: 'relative'
                         }}>
                           <div style={{
                             backgroundColor: '#2c2c2e',
-                            margin: '0 8px',
-                            borderRadius: '8px',
-                            padding: '4px 8px',
+                            margin: '0 6px',
+                            borderRadius: '6px',
+                            padding: '3px 6px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             color: '#ffffff'
                           }}>
-                            <span style={{ fontSize: '9.5px', fontWeight: 600, opacity: 0.9, flexShrink: 0 }}>AA</span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9.5px', fontWeight: 500, color: '#f5f5f7', maxWidth: '75%', overflow: 'hidden' }}>
-                              <Lock size={8.5} strokeWidth={2.4} style={{ opacity: 0.8, flexShrink: 0 }} />
+                            <span style={{ fontSize: '8.5px', fontWeight: 600, opacity: 0.9, flexShrink: 0 }}>AA</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: '8.5px', fontWeight: 500, color: '#f5f5f7', maxWidth: '75%', overflow: 'hidden' }}>
+                              <Lock size={7.5} strokeWidth={2.4} style={{ opacity: 0.8, flexShrink: 0 }} />
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {cleanUrl}
                               </span>
                             </div>
-                            <RotateCw size={9.5} strokeWidth={2.2} style={{ opacity: 0.8, flexShrink: 0 }} />
+                            <RotateCw size={8.5} strokeWidth={2.2} style={{ opacity: 0.8, flexShrink: 0 }} />
                           </div>
 
                           <div style={{
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
-                            padding: '3px 14px 1px',
+                            padding: '2px 10px 1px',
                             color: 'rgba(255,255,255,0.85)'
                           }}>
-                            <ChevronLeft size={14} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
-                            <ChevronRight size={14} strokeWidth={2.2} style={{ opacity: 0.35 }} />
-                            <Share size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
-                            <BookOpen size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
-                            <Copy size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <ChevronLeft size={12} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <ChevronRight size={12} strokeWidth={2.2} style={{ opacity: 0.35 }} />
+                            <Share size={11} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <BookOpen size={11} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <Copy size={11} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
                           </div>
 
                           <div style={{
-                            width: '80px',
-                            height: '3px',
+                            width: '60px',
+                            height: '2.5px',
                             borderRadius: '100px',
                             backgroundColor: '#ffffff',
                             opacity: 0.75,
-                            margin: '2px auto 1px',
+                            margin: '1px auto 1px',
                             pointerEvents: 'none'
                           }} />
                         </div>
@@ -583,23 +649,23 @@ const HorizontalWork = ({ setSelectedProject }) => {
 
                     {/* Clean Project Caption Below Phone Dummy */}
                     <div style={{
-                      marginTop: '0.85rem',
+                      marginTop: isMobile ? '0.5rem' : '0.65rem',
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'center',
-                      gap: '0.4rem',
+                      gap: '0.35rem',
                       opacity: isCurrent ? 1 : 0,
                       pointerEvents: isCurrent ? 'auto' : 'none',
                       transition: 'opacity 0.3s ease'
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0f172a' }}>{project.title}</span>
+                        <span style={{ fontSize: isMobile ? '0.8rem' : '0.85rem', fontWeight: 800, color: '#0f172a' }}>{project.title}</span>
                         <span style={{
-                          fontSize: '0.62rem',
+                          fontSize: '0.6rem',
                           fontWeight: 700,
                           color: categoryColor,
                           backgroundColor: `${categoryColor}15`,
-                          padding: '0.15rem 0.5rem',
+                          padding: '0.12rem 0.45rem',
                           borderRadius: '100px'
                         }}>
                           {project.category}
@@ -614,11 +680,11 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '3px',
-                          padding: '0.22rem 0.75rem',
+                          padding: '0.2rem 0.65rem',
                           borderRadius: '100px',
                           backgroundColor: '#0f172a',
                           color: '#ffffff',
-                          fontSize: '0.7rem',
+                          fontSize: '0.68rem',
                           fontWeight: 700,
                           textDecoration: 'none',
                           transition: 'opacity 0.2s ease'
@@ -627,12 +693,12 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                       >
                         <span>Visit Website</span>
-                        <ArrowUpRight size={11} strokeWidth={2.4} />
+                        <ArrowUpRight size={10} strokeWidth={2.4} />
                       </a>
                     </div>
                   </div>
                 ) : (
-                  /* ── DESKTOP SCREEN VIEW: STANDALONE MACBOOK DUMMY (REDUCED HEIGHT & FULL LIVE ACCESS) ── */
+                  /* ── DESKTOP SCREEN VIEW: STANDALONE MACBOOK DUMMY (PROPORTIONATE SIZE & FULL ACCESS) ── */
                   <div style={{
                     display: 'flex',
                     flexDirection: 'column',
@@ -645,12 +711,12 @@ const HorizontalWork = ({ setSelectedProject }) => {
                     <div style={{
                       position: 'relative',
                       width: '100%',
-                      borderRadius: isMobile ? '14px' : '18px 18px 0 0',
+                      borderRadius: isMobile ? '12px' : '16px 16px 0 0',
                       backgroundColor: '#0c0d12',
-                      border: '3px solid #334155',
+                      border: '2.5px solid #334155',
                       boxShadow: isCurrent 
-                        ? `0 24px 60px -15px ${categoryColor}35, 0 10px 25px rgba(0,0,0,0.15)` 
-                        : '0 10px 25px -10px rgba(0,0,0,0.1)',
+                        ? `0 20px 50px -12px ${categoryColor}32, 0 8px 20px rgba(0,0,0,0.14)` 
+                        : '0 8px 20px -8px rgba(0,0,0,0.1)',
                       display: 'flex',
                       flexDirection: 'column',
                       overflow: 'hidden',
@@ -658,7 +724,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                     }}>
                       {/* MacBook Top Display Bezel with Centered Webcam Dot */}
                       <div style={{
-                        height: isMobile ? '18px' : '22px',
+                        height: isMobile ? '16px' : '18px',
                         backgroundColor: '#090a0f',
                         display: 'flex',
                         alignItems: 'center',
@@ -668,8 +734,8 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         flexShrink: 0
                       }}>
                         <div style={{
-                          width: 4.5,
-                          height: 4.5,
+                          width: 4,
+                          height: 4,
                           borderRadius: '50%',
                           backgroundColor: '#0d2238',
                           border: '0.8px solid #1e293b'
@@ -678,21 +744,21 @@ const HorizontalWork = ({ setSelectedProject }) => {
 
                       {/* Clean macOS Safari Browser Chrome Bar */}
                       <div style={{
-                        height: isMobile ? '28px' : '32px',
+                        height: isMobile ? '24px' : '28px',
                         backgroundColor: '#16161d',
                         borderBottom: '1px solid rgba(255,255,255,0.08)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        padding: '0 12px',
+                        padding: '0 10px',
                         zIndex: 20,
                         flexShrink: 0
                       }}>
                         {/* macOS Window Traffic Lights */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#ff5f56', display: 'inline-block' }} />
-                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#ffbd2e', display: 'inline-block' }} />
-                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#27c93f', display: 'inline-block' }} />
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '4.5px' }}>
+                          <span style={{ width: 6.5, height: 6.5, borderRadius: '50%', backgroundColor: '#ff5f56', display: 'inline-block' }} />
+                          <span style={{ width: 6.5, height: 6.5, borderRadius: '50%', backgroundColor: '#ffbd2e', display: 'inline-block' }} />
+                          <span style={{ width: 6.5, height: 6.5, borderRadius: '50%', backgroundColor: '#27c93f', display: 'inline-block' }} />
                         </div>
 
                         {/* Safari Address Bar Pill (Clean & Centered) */}
@@ -700,17 +766,17 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          gap: '6px',
+                          gap: '5px',
                           backgroundColor: '#0c0d12',
-                          padding: '3px 14px',
+                          padding: '2.5px 12px',
                           borderRadius: '6px',
                           border: '1px solid rgba(255,255,255,0.08)',
-                          fontSize: '11px',
+                          fontSize: '10px',
                           color: 'rgba(255,255,255,0.7)',
-                          width: 'min(300px, 46%)',
+                          width: 'min(280px, 46%)',
                           overflow: 'hidden'
                         }}>
-                          <Lock size={10} color="#22c55e" style={{ flexShrink: 0, opacity: 0.85 }} />
+                          <Lock size={9} color="#22c55e" style={{ flexShrink: 0, opacity: 0.85 }} />
                           <span style={{ fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {cleanUrl}
                           </span>
@@ -723,21 +789,21 @@ const HorizontalWork = ({ setSelectedProject }) => {
                               style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
-                                gap: '4px',
-                                padding: '2px 8px',
+                                gap: '3.5px',
+                                padding: '1.5px 7px',
                                 borderRadius: '100px',
                                 border: '1px solid rgba(34,197,94,0.3)',
                                 backgroundColor: 'rgba(34,197,94,0.12)',
                                 color: '#4ade80',
-                                fontSize: '10px',
+                                fontSize: '9px',
                                 fontWeight: 700
                               }}
                             >
-                              <span style={{ width: 4.5, height: 4.5, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
+                              <span style={{ width: 4, height: 4, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
                               <span>Live Web</span>
                             </div>
                           ) : (
-                            <div style={{ width: 48 }} />
+                            <div style={{ width: 44 }} />
                           )}
                         </div>
                       </div>
@@ -755,7 +821,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           src={project.image?.src || project.image}
                           alt={project.title}
                           fill
-                          sizes="(max-width: 768px) 92vw, 840px"
+                          sizes="(max-width: 768px) 92vw, 600px"
                           style={{ objectFit: 'cover', objectPosition: 'top' }}
                           priority={i <= 1}
                         />
@@ -771,7 +837,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                             onLoad={() => {
                               setTimeout(() => {
                                 setLoadedIframes(prev => ({ ...prev, [`desktop-${project.id}`]: true }));
-                              }, 120);
+                              }, 450);
                             }}
                             style={{
                               position: 'absolute',
@@ -785,9 +851,9 @@ const HorizontalWork = ({ setSelectedProject }) => {
                               zIndex: 5,
                               overflowY: 'auto',
                               overflowX: 'hidden',
-                              backgroundColor: 'transparent',
+                              backgroundColor: '#06070a',
                               opacity: loadedIframes[`desktop-${project.id}`] ? 1 : 0,
-                              transition: 'opacity 0.3s ease',
+                              transition: 'opacity 0.4s ease',
                               pointerEvents: isScrolling ? 'none' : 'auto'
                             }}
                             loading="eager"
@@ -799,11 +865,11 @@ const HorizontalWork = ({ setSelectedProject }) => {
                     {/* MacBook Lower Chin / Base with Thumb Notch */}
                     {!isMobile && (
                       <div style={{
-                        width: 'calc(100% + 20px)',
-                        height: '10px',
+                        width: 'calc(100% + 16px)',
+                        height: '8px',
                         backgroundColor: '#1e293b',
-                        borderRadius: '0 0 10px 10px',
-                        boxShadow: '0 12px 28px -5px rgba(0,0,0,0.25)',
+                        borderRadius: '0 0 8px 8px',
+                        boxShadow: '0 10px 24px -5px rgba(0,0,0,0.22)',
                         display: 'flex',
                         alignItems: 'flex-start',
                         justifyContent: 'center',
@@ -811,17 +877,17 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         borderTop: '1px solid #334155'
                       }}>
                         <div style={{
-                          width: '76px',
-                          height: '2.5px',
+                          width: '64px',
+                          height: '2px',
                           backgroundColor: '#0f172a',
-                          borderRadius: '0 0 3px 3px'
+                          borderRadius: '0 0 2px 2px'
                         }} />
                       </div>
                     )}
 
                     {/* Editorial Project Info Row Below MacBook (Spacious & Clean) */}
                     <div style={{
-                      marginTop: '0.85rem',
+                      marginTop: isMobile ? '0.5rem' : '0.65rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -831,17 +897,17 @@ const HorizontalWork = ({ setSelectedProject }) => {
                       pointerEvents: isCurrent ? 'auto' : 'none',
                       transition: 'opacity 0.3s ease'
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                        <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <h3 style={{ fontSize: isMobile ? '0.9rem' : '0.98rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                           {project.title}
                         </h3>
                         <span style={{
-                          fontSize: '0.65rem',
+                          fontSize: '0.62rem',
                           fontWeight: 800,
                           color: categoryColor,
                           backgroundColor: `${categoryColor}14`,
                           border: `1px solid ${categoryColor}25`,
-                          padding: '0.2rem 0.6rem',
+                          padding: '0.15rem 0.5rem',
                           borderRadius: '100px',
                           letterSpacing: '0.06em',
                           textTransform: 'uppercase'
@@ -859,11 +925,11 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '4px',
-                          fontSize: '0.78rem',
+                          fontSize: '0.74rem',
                           fontWeight: 700,
                           color: '#0f172a',
                           textDecoration: 'none',
-                          padding: '0.32rem 0.85rem',
+                          padding: '0.28rem 0.75rem',
                           borderRadius: '100px',
                           backgroundColor: '#f1f5f9',
                           border: '1px solid rgba(0,0,0,0.06)',
@@ -873,7 +939,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.color = '#0f172a'; }}
                       >
                         <span>Visit Website</span>
-                        <ArrowUpRight size={13} strokeWidth={2.4} />
+                        <ArrowUpRight size={12} strokeWidth={2.4} />
                       </a>
                     </div>
                   </div>
@@ -887,11 +953,11 @@ const HorizontalWork = ({ setSelectedProject }) => {
         <div style={{
           margin: '0 auto',
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          marginTop: isMobile ? '0.5rem' : '0.8rem', zIndex: 10
+          marginTop: isMobile ? '0.45rem' : '0.6rem', zIndex: 10
         }}>
           <div style={{
-            display: 'flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.35rem 0.75rem', borderRadius: '100px',
+            display: 'flex', alignItems: 'center', gap: '0.45rem',
+            padding: '0.3rem 0.65rem', borderRadius: '100px',
             backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)'
           }}>
             {topFeatured.map((proj, i) => {
@@ -902,7 +968,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                   onClick={() => scrollToCard(i)}
                   aria-label={`Go to ${proj.title}`}
                   style={{
-                    height: '7px', width: isCurr ? '26px' : '7px',
+                    height: '6px', width: isCurr ? '22px' : '6px',
                     borderRadius: '100px',
                     backgroundColor: isCurr ? (categoryColors[proj.category] || '#AC58E9') : 'rgba(0,0,0,0.22)',
                     border: 'none', padding: 0, cursor: 'pointer',
