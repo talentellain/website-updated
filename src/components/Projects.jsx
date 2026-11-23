@@ -12,6 +12,13 @@ const projects = [
   },
   {
     id: '02',
+    client: 'Velora Artisan',
+    desc: 'Immersive 3D luxury product experience for handcrafted wild blueberry artisan jam with kinetic typography.',
+    type: 'E-Commerce',
+    link: 'https://vellora-bdhj.vercel.app/',
+  },
+  {
+    id: '03',
     client: 'Ring Portfolio',
     desc: 'Immersive 3D portfolio experience featuring high-end digital craftsmanship and interactive storytelling.',
     type: 'UX/UI Design',

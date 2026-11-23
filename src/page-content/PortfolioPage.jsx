@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, useInView } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowUpRight, Play, X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Play, X, ChevronLeft, ChevronRight, MessageCircle, Monitor, Smartphone, Lock, RotateCw, Share, BookOpen, Copy, Globe, Eye, Sparkles } from 'lucide-react';
 import SEO from '../components/SEO';
 import InteractiveHero from '../components/InteractiveHero';
 import { servicesData } from '../data/servicesData';
@@ -12,19 +12,20 @@ import k72Img from '../assets/K72.png';
 
 const allFeatured = [
   { id: 1, title: 'Symetra Main', category: 'ENTERPRISE', image: '/projects/image copy.png', link: 'https://www.simetratech.com', metrics: '🚀 +40% Conversion', challenge: 'Symetra needed a scalable enterprise platform to handle a massive influx of user data securely without compromising speed.', solution: 'We built a high-performance Next.js architecture with server-side rendering and a robust headless CMS backend.', techStack: ['Next.js', 'React', 'Node.js', 'AWS'] },
-  { id: 2, title: 'Zobiit', category: 'WEB DEVELOPMENT', image: '/projects/zobiit.png', link: 'https://zobiit.com', metrics: '📈 2M+ Pageviews/mo', challenge: 'Zobiit required a blazingly fast content delivery site with highly complex filtering and dynamic routing.', solution: 'Implemented a statically generated site with edge caching and a highly optimized image delivery pipeline.', techStack: ['Next.js', 'Tailwind', 'Vercel'] },
-  { id: 3, title: 'Brand R.Comm', category: 'BRAND IDENTITY', image: '/projects/brandrcomm.jpg', link: 'https://www.brandrcomm.com/', orientation: 'landscape', metrics: '🏆 Agri Summit 2026', challenge: "Brand R.Comm needed a high-impact digital platform for India's 4th Edition Agriculture & Rural Communication Summit & Awards to command authority and scale delegate registrations.", solution: 'Architected a high-converting summit portal with event countdowns, delegate onboarding flows, and speaker & sponsor showcase modules.', techStack: ['Next.js', 'React', 'Tailwind', 'Node.js'] },
-  { id: 4, title: 'EcoServeDev', category: 'WEB DEVELOPMENT', image: '/thubnail-website/image copy 2.png', link: 'https://ecoservedev.org/homepage', orientation: 'landscape', metrics: '🌱 +200% Donations', challenge: 'An environmental NGO needed a modern platform to drive donations and volunteer sign-ups.', solution: 'Built an inspiring, accessible website with clear calls-to-action and a seamless donation integration.', techStack: ['Next.js', 'React', 'Node.js'] },
-  { id: 5, title: 'Trenvity', category: 'CREATIVE DEV', image: '/thubnail-website/image copy.png', link: 'https://trenvity.vercel.app/', metrics: '✨ Awwwards Nominee', challenge: 'Trenvity wanted a boundary-pushing creative portfolio that felt like an interactive art exhibit rather than a standard website.', solution: 'Developed a custom WebGL experience using Three.js and GSAP for buttery smooth scroll animations and 3D interactions.', techStack: ['Three.js', 'GSAP', 'React'] },
-  { id: 6, title: 'One Piece OG', category: 'E-COMMERCE', image: '/thubnail-website/image.png', link: 'https://one-piece-og.vercel.app/', metrics: '💰 3x Sales Growth', challenge: 'The client needed an immersive, anime-themed e-commerce experience that captured the essence of the brand while maintaining high conversion rates.', solution: 'Created a visually striking, animation-heavy storefront using Framer Motion and an optimized Shopify backend.', techStack: ['React', 'Framer Motion', 'Shopify'] },
-  { id: 7, title: 'Snail Integral', category: 'WEB DEVELOPMENT', image: '/projects/snailintegral.jpg', link: 'https://www.snailintegral.com/', orientation: 'landscape', metrics: '📣 60+ Brand Clients', challenge: 'Snail Integral required an authoritative, high-trust digital presence representing their communications leadership across agriculture, corporate, and government sectors.', solution: 'Designed and engineered an immersive modern web platform featuring dynamic storytelling, case study spotlights, and clear client conversion pathways.', techStack: ['React', 'Next.js', 'Tailwind', 'Framer Motion'] },
-  { id: 8, title: 'Thrifty Clothing', category: 'WEB DEVELOPMENT', image: '/projects/image.png', link: 'https://thrifty-clothing-frontend.vercel.app/home', metrics: '🛍️ +55% Cart Value', challenge: 'A vintage clothing brand needed a fast, trendy e-commerce platform that appealed to Gen-Z shoppers.', solution: 'Built a mobile-first, highly responsive storefront with instant search, dynamic filtering, and a seamless checkout flow.', techStack: ['Next.js', 'Tailwind', 'Stripe'] },
-  { id: 9, title: 'K27 Animation', category: 'BRAND IDENTITY', image: k72Img, link: 'https://react-animated-web-l9i8.vercel.app/', metrics: '🎨 100% Rebrand', challenge: 'K27 needed a complete visual overhaul and a new digital identity that communicated their cutting-edge technology.', solution: 'Designed a comprehensive brand system and applied it to a highly animated, engaging landing page.', techStack: ['Figma', 'React', 'GSAP'] },
-  { id: 10, title: 'Adidas Concept', category: 'MOTION DESIGN', image: '/projects/addidas.png', link: 'https://addidas-animated.vercel.app/', metrics: '🔥 Viral Concept', challenge: 'Create an unofficial, highly kinetic conceptual landing page for Adidas to showcase our motion design capabilities.', solution: 'Leveraged advanced scroll-jacking and complex CSS animations to create a highly dynamic product showcase.', techStack: ['HTML/CSS', 'GSAP', 'JavaScript'] },
-  { id: 11, title: 'One Piece', category: 'E-COMMERCE', image: onepieceImg, link: 'https://one-piece-eight-henna.vercel.app/', metrics: '⚡ 99/100 Lighthouse', challenge: 'Build a high-performance e-commerce prototype that loads instantly even with heavy image assets.', solution: 'Utilized Next.js image optimization and lazy loading to achieve near-perfect performance scores.', techStack: ['Next.js', 'React'] },
-  { id: 12, title: 'Astro Portfolio', category: 'CREATIVE DEV', image: '/projects/astro-portfolio.png', link: 'https://astro-portfolio-opal-ten.vercel.app/', metrics: '🌌 10k+ Visitors', challenge: 'Develop a space-themed creative portfolio that feels expansive and immersive.', solution: 'Implemented custom particle systems and parallax scrolling to simulate deep space navigation.', techStack: ['React', 'Three.js'] },
-  { id: 13, title: 'Ring Portfolio', category: 'UX/UI DESIGN', image: '/projects/rig.png', link: 'https://ring-portfolio.vercel.app/', metrics: '💎 Premium UI', challenge: 'Design a sleek, minimalist portfolio for a high-end jewelry brand.', solution: 'Focused on micro-interactions, elegant typography, and high-resolution imagery to convey luxury.', techStack: ['Figma', 'Next.js'] },
-  { id: 14, title: 'Digniteq', category: 'BRAND IDENTITY', image: '/projects/digniteq.png', link: 'https://www.digniteq.in', metrics: '🚀 B2B Growth', challenge: 'Digniteq needed a professional corporate identity and website to attract enterprise clients.', solution: 'Delivered a clean, authoritative brand guidelines package and a fast, accessible corporate website.', techStack: ['React', 'Tailwind'] },
+  { id: 2, title: 'Velora Artisan', category: 'E-COMMERCE', image: '/projects/velora.jpg', link: 'https://vellora-bdhj.vercel.app/', orientation: 'landscape', metrics: '✨ 3D Artisan Experience', challenge: 'Velora needed an immersive, luxury 3D product showcase for their handcrafted wild blueberry artisan jam that elevates brand prestige and drives direct-to-consumer engagement.', solution: 'Engineered an interactive 3D digital experience with kinetic typography, fluid scroll storytelling, and an editorial product sanctuary presentation.', techStack: ['Next.js', 'Three.js', 'GSAP', 'Tailwind'] },
+  { id: 3, title: 'Zobiit', category: 'WEB DEVELOPMENT', image: '/projects/zobiit.png', link: 'https://www.zobiit.com/', metrics: '📈 2M+ Pageviews/mo', challenge: 'Zobiit required a blazingly fast content delivery site with highly complex filtering and dynamic routing.', solution: 'Implemented a statically generated site with edge caching and a highly optimized image delivery pipeline.', techStack: ['Next.js', 'Tailwind', 'Vercel'] },
+  { id: 4, title: 'Brand R.Comm', category: 'BRAND IDENTITY', image: '/projects/brandrcomm.jpg', link: 'https://www.brandrcomm.com/', orientation: 'landscape', metrics: '🏆 Agri Summit 2026', challenge: "Brand R.Comm needed a high-impact digital platform for India's 4th Edition Agriculture & Rural Communication Summit & Awards to command authority and scale delegate registrations.", solution: 'Architected a high-converting summit portal with event countdowns, delegate onboarding flows, and speaker & sponsor showcase modules.', techStack: ['Next.js', 'React', 'Tailwind', 'Node.js'] },
+  { id: 5, title: 'EcoServeDev', category: 'WEB DEVELOPMENT', image: '/thubnail-website/image copy 2.png', link: 'https://www.ecoservedev.org/homepage', orientation: 'landscape', metrics: '🌱 +200% Donations', challenge: 'An environmental NGO needed a modern platform to drive donations and volunteer sign-ups.', solution: 'Built an inspiring, accessible website with clear calls-to-action and a seamless donation integration.', techStack: ['Next.js', 'React', 'Node.js'] },
+  { id: 6, title: 'Trenvity', category: 'CREATIVE DEV', image: '/thubnail-website/image copy.png', link: 'https://trenvity.vercel.app/', metrics: '✨ Awwwards Nominee', challenge: 'Trenvity wanted a boundary-pushing creative portfolio that felt like an interactive art exhibit rather than a standard website.', solution: 'Developed a custom WebGL experience using Three.js and GSAP for buttery smooth scroll animations and 3D interactions.', techStack: ['Three.js', 'GSAP', 'React'] },
+  { id: 7, title: 'One Piece OG', category: 'E-COMMERCE', image: '/thubnail-website/image.png', link: 'https://one-piece-og.vercel.app/', metrics: '💰 3x Sales Growth', challenge: 'The client needed an immersive, anime-themed e-commerce experience that captured the essence of the brand while maintaining high conversion rates.', solution: 'Created a visually striking, animation-heavy storefront using Framer Motion and an optimized Shopify backend.', techStack: ['React', 'Framer Motion', 'Shopify'] },
+  { id: 8, title: 'Snail Integral', category: 'WEB DEVELOPMENT', image: '/projects/snailintegral.jpg', link: 'https://www.snailintegral.com/', orientation: 'landscape', metrics: '📣 60+ Brand Clients', challenge: 'Snail Integral required an authoritative, high-trust digital presence representing their communications leadership across agriculture, corporate, and government sectors.', solution: 'Designed and engineered an immersive modern web platform featuring dynamic storytelling, case study spotlights, and clear client conversion pathways.', techStack: ['React', 'Next.js', 'Tailwind', 'Framer Motion'] },
+  { id: 9, title: 'Thrifty Clothing', category: 'WEB DEVELOPMENT', image: '/projects/image.png', link: 'https://thrifty-clothing-frontend.vercel.app/home', metrics: '🛍️ +55% Cart Value', challenge: 'A vintage clothing brand needed a fast, trendy e-commerce platform that appealed to Gen-Z shoppers.', solution: 'Built a mobile-first, highly responsive storefront with instant search, dynamic filtering, and a seamless checkout flow.', techStack: ['Next.js', 'Tailwind', 'Stripe'] },
+  { id: 10, title: 'K27 Animation', category: 'BRAND IDENTITY', image: k72Img, link: 'https://react-animated-web-l9i8.vercel.app/', metrics: '🎨 100% Rebrand', challenge: 'K27 needed a complete visual overhaul and a new digital identity that communicated their cutting-edge technology.', solution: 'Designed a comprehensive brand system and applied it to a highly animated, engaging landing page.', techStack: ['Figma', 'React', 'GSAP'] },
+  { id: 11, title: 'Adidas Concept', category: 'MOTION DESIGN', image: '/projects/addidas.png', link: 'https://addidas-animated.vercel.app/', metrics: '🔥 Viral Concept', challenge: 'Create an unofficial, highly kinetic conceptual landing page for Adidas to showcase our motion design capabilities.', solution: 'Leveraged advanced scroll-jacking and complex CSS animations to create a highly dynamic product showcase.', techStack: ['HTML/CSS', 'GSAP', 'JavaScript'] },
+  { id: 12, title: 'One Piece', category: 'E-COMMERCE', image: onepieceImg, link: 'https://one-piece-eight-henna.vercel.app/', metrics: '⚡ 99/100 Lighthouse', challenge: 'Build a high-performance e-commerce prototype that loads instantly even with heavy image assets.', solution: 'Utilized Next.js image optimization and lazy loading to achieve near-perfect performance scores.', techStack: ['Next.js', 'React'] },
+  { id: 13, title: 'Astro Portfolio', category: 'CREATIVE DEV', image: '/projects/astro-portfolio.png', link: 'https://astro-portfolio-opal-ten.vercel.app/', metrics: '🌌 10k+ Visitors', challenge: 'Develop a space-themed creative portfolio that feels expansive and immersive.', solution: 'Implemented custom particle systems and parallax scrolling to simulate deep space navigation.', techStack: ['React', 'Three.js'] },
+  { id: 14, title: 'Ring Portfolio', category: 'UX/UI DESIGN', image: '/projects/rig.png', link: 'https://ring-portfolio.vercel.app/', metrics: '💎 Premium UI', challenge: 'Design a sleek, minimalist portfolio for a high-end jewelry brand.', solution: 'Focused on micro-interactions, elegant typography, and high-resolution imagery to convey luxury.', techStack: ['Figma', 'Next.js'] },
+  { id: 15, title: 'Digniteq', category: 'BRAND IDENTITY', image: '/projects/digniteq.png', link: 'https://www.digniteq.in', metrics: '🚀 B2B Growth', challenge: 'Digniteq needed a professional corporate identity and website to attract enterprise clients.', solution: 'Delivered a clean, authoritative brand guidelines package and a fast, accessible corporate website.', techStack: ['React', 'Tailwind'] },
 ];
 
 const categoryColors = {
@@ -51,42 +52,70 @@ const HorizontalWork = ({ setSelectedProject }) => {
     offset: ['start start', 'end end']
   });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [deviceView, setDeviceView] = useState('desktop'); // 'desktop' | 'mobile'
+  const [isScrolling, setIsScrolling] = useState(false);
+  const scrollTimerRef = useRef(null);
+  const [loadedIframes, setLoadedIframes] = useState({});
   const [isMobile, setIsMobile] = useState(false);
-  const [metrics, setMetrics] = useState({ cardWidth: 1040, gap: 32, distance: 4288, padding: 400 });
+  const [metrics, setMetrics] = useState({ cardWidth: 980, gap: 42, distance: 4088, padding: 360 });
+
+  // Disable iframe pointer events while scrolling to guarantee 60fps silky smooth carousel motion
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on('change', () => {
+      setIsScrolling(true);
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = setTimeout(() => {
+        setIsScrolling(false);
+      }, 150);
+    });
+    return () => {
+      unsubscribe();
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    };
+  }, [scrollYProgress]);
 
   useEffect(() => {
     const updateMetrics = () => {
       const mob = window.innerWidth < 768;
       setIsMobile(mob);
-      if (mob) {
-        const cardW = window.innerWidth * 0.88;
-        const gap = Math.max(16, window.innerWidth * 0.04);
+      if (deviceView === 'mobile') {
+        const cardW = mob ? Math.min(window.innerWidth * 0.84, 205) : 260;
+        const gap = mob ? 20 : 42;
         const padding = (window.innerWidth - cardW) / 2;
         const distance = 4 * (cardW + gap);
         setMetrics({ cardWidth: cardW, gap, distance, padding });
       } else {
-        const rawW = window.innerWidth * 0.68;
-        const cardW = Math.max(700, Math.min(1020, rawW));
-        const gap = 32;
-        const padding = (window.innerWidth - cardW) / 2;
-        const distance = 4 * (cardW + gap);
-        setMetrics({ cardWidth: cardW, gap, distance, padding });
+        if (mob) {
+          const cardW = window.innerWidth * 0.92;
+          const gap = 16;
+          const padding = (window.innerWidth - cardW) / 2;
+          const distance = 4 * (cardW + gap);
+          setMetrics({ cardWidth: cardW, gap, distance, padding });
+        } else {
+          // Generously sized, cinematic 16:10 MacBook display mockup that comfortably respects navbar and vertical bounds
+          const availableScreenH = Math.max(360, window.innerHeight - 255);
+          const maxWByHeight = availableScreenH * 1.6;
+          const cardW = Math.round(Math.min(1000, Math.max(680, Math.min(window.innerWidth * 0.72, maxWByHeight))));
+          const gap = 40;
+          const padding = (window.innerWidth - cardW) / 2;
+          const distance = 4 * (cardW + gap);
+          setMetrics({ cardWidth: cardW, gap, distance, padding });
+        }
       }
     };
 
     updateMetrics();
     window.addEventListener('resize', updateMetrics);
     return () => window.removeEventListener('resize', updateMetrics);
-  }, []);
+  }, [deviceView]);
 
   const startThreshold = 0.08;
   const endThreshold = 0.92;
 
-  // No spring - direct transform mapping eliminates spring overhead entirely.
-  // CSS will smooth the motion naturally via GPU compositing.
+  // Direct transform mapping eliminates spring overhead entirely
   const x = useTransform(scrollYProgress, [startThreshold, endThreshold], [0, -metrics.distance], { clamp: true });
 
-  // Throttle activeIndex updates: only update when the index actually changes
+  // Throttle activeIndex updates
   const lastIndexRef = useRef(0);
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (v) => {
@@ -99,7 +128,6 @@ const HorizontalWork = ({ setSelectedProject }) => {
         const normalized = (v - startThreshold) / (endThreshold - startThreshold);
         idx = Math.min(topFeatured.length - 1, Math.max(0, Math.round(normalized * (topFeatured.length - 1))));
       }
-      // Only trigger a re-render when the index genuinely changes
       if (idx !== lastIndexRef.current) {
         lastIndexRef.current = idx;
         setActiveIndex(idx);
@@ -127,18 +155,15 @@ const HorizontalWork = ({ setSelectedProject }) => {
     window.scrollTo({ top: sectionTop + targetP * sectionScrollable, behavior: 'smooth' });
   };
 
-  const activeColor = categoryColors[topFeatured[activeIndex]?.category] || '#aa3bff';
-
   return (
     <section 
       id="featured-showcase"
       ref={targetRef} 
       style={{ 
-        height: isMobile ? '340vh' : '440vh', 
+        height: isMobile ? '280vh' : '360vh', 
         position: 'relative', 
         background: '#ffffff', 
         borderTop: '1px solid rgba(0,0,0,0.06)',
-        // GPU-promote the entire section to its own layer
         willChange: 'transform'
       }}
     >
@@ -150,8 +175,8 @@ const HorizontalWork = ({ setSelectedProject }) => {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'flex-start',
-        paddingTop: isMobile ? '80px' : '96px',
-        paddingBottom: isMobile ? '16px' : '20px',
+        paddingTop: isMobile ? '78px' : '96px',
+        paddingBottom: isMobile ? '8px' : '16px',
         boxSizing: 'border-box',
         overflow: 'hidden',
         zIndex: 1
@@ -159,25 +184,26 @@ const HorizontalWork = ({ setSelectedProject }) => {
         {/* Showcase Header */}
         <div style={{
           width: '100%',
-          maxWidth: isMobile ? '90%' : `${metrics.cardWidth}px`,
+          maxWidth: isMobile ? '92%' : (deviceView === 'mobile' ? 'min(92%, 1160px)' : `${metrics.cardWidth}px`),
           margin: '0 auto',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: isMobile ? '0.6rem' : '1rem',
-          zIndex: 10
+          marginBottom: isMobile ? '0.55rem' : '0.85rem',
+          zIndex: 10,
+          gap: '0.5rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <span style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.45rem',
-              padding: '0.35rem 0.85rem',
+              padding: '0.3rem 0.8rem',
               borderRadius: '100px',
               backgroundColor: 'rgba(172, 88, 233, 0.1)',
               border: '1px solid rgba(172, 88, 233, 0.25)',
               color: '#7C3AED',
-              fontSize: isMobile ? '0.7rem' : '0.75rem',
+              fontSize: isMobile ? '0.68rem' : '0.74rem',
               fontWeight: 800,
               letterSpacing: '0.12em',
               textTransform: 'uppercase'
@@ -185,9 +211,68 @@ const HorizontalWork = ({ setSelectedProject }) => {
               <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#7C3AED', display: 'inline-block' }} />
               Featured Work
             </span>
-            <span style={{ fontSize: isMobile ? '0.75rem' : '0.82rem', color: '#6b7280', fontWeight: 700, letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: isMobile ? '0.72rem' : '0.8rem', color: '#6b7280', fontWeight: 700, letterSpacing: '0.04em' }}>
               0{activeIndex + 1} <span style={{ opacity: 0.4 }}>/ 0{topFeatured.length}</span>
             </span>
+          </div>
+
+          {/* Device Mockup Toggle (Desktop Screen 🖥️ vs Phone Dummy 📱) */}
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            padding: '3px',
+            borderRadius: '100px',
+            backgroundColor: '#f1f5f9',
+            border: '1px solid rgba(0,0,0,0.08)',
+            gap: '2px',
+            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.04)'
+          }}>
+            <button
+              type="button"
+              onClick={() => setDeviceView('desktop')}
+              aria-label="Desktop screen preview"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: isMobile ? '4px 9px' : '5px 13px',
+                borderRadius: '100px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: isMobile ? '0.68rem' : '0.74rem',
+                fontWeight: 700,
+                backgroundColor: deviceView === 'desktop' ? '#0f172a' : 'transparent',
+                color: deviceView === 'desktop' ? '#ffffff' : '#64748b',
+                boxShadow: deviceView === 'desktop' ? '0 2px 8px rgba(15,23,42,0.2)' : 'none',
+                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+              }}
+            >
+              <Monitor size={isMobile ? 12 : 14} strokeWidth={2.4} />
+              <span>Desktop</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDeviceView('mobile')}
+              aria-label="Phone dummy screen preview"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: isMobile ? '4px 9px' : '5px 13px',
+                borderRadius: '100px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: isMobile ? '0.68rem' : '0.74rem',
+                fontWeight: 700,
+                backgroundColor: deviceView === 'mobile' ? '#7C3AED' : 'transparent',
+                color: deviceView === 'mobile' ? '#ffffff' : '#64748b',
+                boxShadow: deviceView === 'mobile' ? '0 2px 8px rgba(124,58,237,0.3)' : 'none',
+                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+              }}
+            >
+              <Smartphone size={isMobile ? 12 : 14} strokeWidth={2.4} />
+              <span>Phone Dummy</span>
+            </button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -196,7 +281,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
               disabled={activeIndex === 0}
               aria-label="Previous project"
               style={{
-                width: isMobile ? '36px' : '40px', height: isMobile ? '36px' : '40px',
+                width: isMobile ? '34px' : '38px', height: isMobile ? '34px' : '38px',
                 borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
                 backgroundColor: activeIndex === 0 ? 'rgba(0,0,0,0.02)' : '#ffffff',
                 color: activeIndex === 0 ? '#9ca3af' : '#0f1015',
@@ -212,7 +297,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
               disabled={activeIndex === topFeatured.length - 1}
               aria-label="Next project"
               style={{
-                width: isMobile ? '36px' : '40px', height: isMobile ? '36px' : '40px',
+                width: isMobile ? '34px' : '38px', height: isMobile ? '34px' : '38px',
                 borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
                 backgroundColor: activeIndex === topFeatured.length - 1 ? 'rgba(0,0,0,0.02)' : '#ffffff',
                 color: activeIndex === topFeatured.length - 1 ? '#9ca3af' : '#0f1015',
@@ -243,6 +328,18 @@ const HorizontalWork = ({ setSelectedProject }) => {
           {topFeatured.map((project, i) => {
             const isCurrent = activeIndex === i;
             const categoryColor = categoryColors[project.category] || '#AC58E9';
+            const cleanUrl = project.link ? project.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') : 'simetratech.com';
+
+            // Exact scaling math for responsive desktop preview inside MacBook screen
+            const DESKTOP_REF_W = 1280;
+            const desktopInnerW = Math.max(320, metrics.cardWidth - 6);
+            const desktopScale = Math.min(1, desktopInnerW / DESKTOP_REF_W);
+
+            // Exact scaling math for phone dummy
+            const PHONE_REF_W = 375;
+            const phoneInnerW = isMobile ? 170 : 218;
+            const phoneScale = phoneInnerW / PHONE_REF_W;
+
             return (
               <div
                 key={project.id}
@@ -253,193 +350,548 @@ const HorizontalWork = ({ setSelectedProject }) => {
                   position: 'relative',
                   cursor: isCurrent ? 'default' : 'pointer',
                   userSelect: 'none',
-                  // CSS transitions instead of Framer animate — zero JS overhead
-                  transform: `scale(${isCurrent ? 1 : 0.94})`,
-                  opacity: isCurrent ? 1 : 0.55,
+                  transform: `scale(${isCurrent ? 1 : 0.91})`,
+                  opacity: isCurrent ? 1 : 0.35,
                   transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease',
                   willChange: 'transform, opacity'
                 }}
               >
-                <div style={{
-                  position: 'relative',
-                  height: isMobile ? '54vh' : 'min(55vh, 520px)',
-                  width: '100%',
-                  borderRadius: isMobile ? '18px' : '24px',
-                  backgroundColor: '#0c0c11',
-                  border: isCurrent 
-                    ? `1.5px solid ${categoryColor}` 
-                    : '1px solid rgba(0,0,0,0.1)',
-                  boxShadow: isCurrent 
-                    ? `0 24px 60px -12px ${categoryColor}44, 0 8px 24px rgba(0,0,0,0.1)` 
-                    : '0 8px 24px rgba(0,0,0,0.06)',
-                  overflow: 'hidden',
-                  transition: 'border 0.4s ease, box-shadow 0.4s ease'
-                }}>
-                  <div style={{ position: 'relative', width: '100%', height: '100%', backgroundColor: '#0a0a0f', overflow: 'hidden' }}>
-                    <Image
-                      src={project.image?.src || project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 1020px"
-                      style={{ objectFit: 'cover', objectPosition: 'top' }}
-                      priority={i <= 1}
-                    />
-
-                    {/* Top Badge Bar — no backdropFilter to avoid composite layer explosion */}
+                {deviceView === 'mobile' ? (
+                  /* ── PHONE DUMMY MODE: REALISTIC IPHONE 15 PRO MOCKUP (REDUCED HEIGHT) ── */
+                  <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '100%',
+                    paddingTop: '0.25rem'
+                  }}>
+                    {/* Realistic iPhone Chassis with Side Buttons */}
                     <div style={{
-                      position: 'absolute',
-                      top: isMobile ? '1rem' : '1.5rem',
-                      left: isMobile ? '1rem' : '1.75rem',
-                      right: isMobile ? '1rem' : '1.75rem',
+                      position: 'relative',
                       display: 'flex',
-                      justifyContent: 'space-between',
                       alignItems: 'center',
-                      zIndex: 2,
-                      pointerEvents: 'none'
+                      justifyContent: 'center'
                     }}>
-                      <span style={{
-                        display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                        padding: '0.3rem 0.75rem', borderRadius: '100px',
-                        backgroundColor: 'rgba(10,10,16,0.75)',
-                        border: '1px solid rgba(255,255,255,0.15)',
-                        color: '#ffffff',
-                        fontSize: isMobile ? '0.65rem' : '0.7rem',
-                        fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase'
-                      }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: categoryColor, flexShrink: 0 }} />
-                        {project.category}
-                      </span>
+                      {/* Left Side Buttons: Mute Switch, Volume Up, Volume Down */}
+                      <div style={{ position: 'absolute', left: '-4px', top: '22%', width: '3px', height: '16px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
+                      <div style={{ position: 'absolute', left: '-4px', top: '30%', width: '3px', height: '32px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
+                      <div style={{ position: 'absolute', left: '-4px', top: '40%', width: '3px', height: '32px', backgroundColor: '#64748b', borderRadius: '3px 0 0 3px' }} />
 
-                      {project.link && !isMobile && (
-                        <span style={{
-                          padding: '0.28rem 0.65rem', borderRadius: '100px',
-                          backgroundColor: 'rgba(10,10,16,0.75)',
-                          border: '1px solid rgba(255,255,255,0.12)',
-                          color: 'rgba(255,255,255,0.75)',
-                          fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.03em', fontFamily: 'monospace'
-                        }}>
-                          {project.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')}
-                        </span>
-                      )}
-                    </div>
+                      {/* Right Side Button: Power Button */}
+                      <div style={{ position: 'absolute', right: '-4px', top: '32%', width: '3px', height: '45px', backgroundColor: '#64748b', borderRadius: '0 3px 3px 0' }} />
 
-                    {/* Gradient Overlay & Bottom Info */}
-                    <div style={{
-                      position: 'absolute', inset: 0,
-                      background: 'linear-gradient(to top, rgba(10,10,14,0.95) 0%, rgba(10,10,14,0.5) 42%, transparent 75%)',
-                      display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
-                      padding: isMobile ? '1.5rem' : '2.25rem', zIndex: 2
-                    }}>
+                      {/* Phone Body (Enhanced Size: 440px desktop / 350px mobile) */}
                       <div style={{
+                        position: 'relative',
+                        height: isMobile ? '350px' : '440px',
+                        width: isMobile ? '176px' : '224px',
+                        borderRadius: isMobile ? '30px' : '36px',
+                        backgroundColor: '#000000',
+                        border: '3px solid #718096',
+                        boxShadow: isCurrent 
+                          ? '0 0 0 3px #1e293b, 0 28px 70px -15px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.18)' 
+                          : '0 0 0 2px #334155, 0 14px 32px -10px rgba(0,0,0,0.25)',
                         display: 'flex',
-                        alignItems: isMobile ? 'flex-start' : 'flex-end',
-                        justifyContent: 'space-between',
-                        flexDirection: isMobile ? 'column' : 'row',
-                        gap: '1rem'
+                        flexDirection: 'column',
+                        overflow: 'hidden',
+                        transition: 'box-shadow 0.3s ease'
                       }}>
-                        <div>
-                          {project.metrics && (
-                            <div style={{ marginBottom: '0.5rem' }}>
-                              <span style={{
-                                display: 'inline-block',
-                                padding: '0.3rem 0.75rem', borderRadius: '100px',
-                                backgroundColor: 'rgba(255,255,255,0.1)',
-                                border: '1px solid rgba(255,255,255,0.18)',
-                                fontSize: isMobile ? '0.7rem' : '0.78rem',
-                                color: '#ffffff', fontWeight: 700, letterSpacing: '0.03em'
-                              }}>
-                                {project.metrics}
-                              </span>
-                            </div>
-                          )}
-                          <h3 style={{
-                            fontSize: isMobile ? '1.6rem' : 'clamp(1.8rem, 2.8vw, 2.6rem)',
-                            color: '#ffffff', fontWeight: 900, margin: 0,
-                            letterSpacing: '-0.02em', lineHeight: 1.15,
-                            fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
+                        {/* Top Notch & Status Bar */}
+                        <div style={{
+                          position: 'relative',
+                          backgroundColor: '#000000',
+                          paddingTop: '4px',
+                          paddingBottom: '2px',
+                          zIndex: 30
+                        }}>
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            padding: '3px 14px 0',
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            color: '#ffffff',
+                            fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif'
                           }}>
-                            {project.title}
-                          </h3>
-                          {project.techStack && (
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.5rem' }}>
-                              {project.techStack.slice(0, isMobile ? 2 : 4).map(tech => (
-                                <span key={tech} style={{
-                                  padding: '0.18rem 0.55rem', borderRadius: '100px',
-                                  backgroundColor: 'rgba(255,255,255,0.08)',
-                                  fontSize: '0.65rem', color: 'rgba(255,255,255,0.7)', fontWeight: 600
-                                }}>
-                                  {tech}
-                                </span>
-                              ))}
+                            <span>9:09</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1px', height: '8px' }}>
+                                <span style={{ width: '2px', height: '2.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '2px', height: '4.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '2px', height: '6.5px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                                <span style={{ width: '2px', height: '8px', backgroundColor: '#ffffff', borderRadius: '0.5px' }} />
+                              </div>
+                              <span style={{ fontSize: '8px', fontWeight: 800, letterSpacing: '0.04em' }}>5G</span>
+                              <div style={{
+                                width: '15px',
+                                height: '8px',
+                                border: '1px solid rgba(255,255,255,0.85)',
+                                borderRadius: '2px',
+                                padding: '1px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                position: 'relative'
+                              }}>
+                                <div style={{ width: '75%', height: '100%', backgroundColor: '#ffffff', borderRadius: '1px' }} />
+                              </div>
                             </div>
+                          </div>
+
+                          {/* Notch Cutout */}
+                          <div style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: '50%',
+                            transform: 'translateX(-50%)',
+                            width: '92px',
+                            height: '18px',
+                            backgroundColor: '#000000',
+                            borderRadius: '0 0 12px 12px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            zIndex: 35
+                          }}>
+                            <div style={{ width: '28px', height: '2.5px', backgroundColor: '#1c1c1e', borderRadius: '2px' }} />
+                            <div style={{
+                              position: 'absolute',
+                              right: '18px',
+                              width: '5.5px',
+                              height: '5.5px',
+                              borderRadius: '50%',
+                              backgroundColor: '#0c1b29',
+                              border: '1px solid #1e293b'
+                            }} />
+                          </div>
+                        </div>
+
+                        {/* Phone Screen Body */}
+                        <div style={{
+                          position: 'relative',
+                          flex: 1,
+                          width: '100%',
+                          overflow: 'hidden',
+                          backgroundColor: '#0a0a0f'
+                        }}>
+                          {/* High-res Screenshot (ALWAYS visible underneath, zero white flash) */}
+                          <Image
+                            src={project.image?.src || project.image}
+                            alt={`${project.title} Phone Preview`}
+                            fill
+                            sizes="320px"
+                            style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                            priority={i <= 1}
+                          />
+
+                          {/* Full Interactive Live Website in Phone Dummy */}
+                          {isCurrent && project.link && (
+                            <iframe
+                              src={project.link}
+                              title={`${project.title} iPhone Screen`}
+                              scrolling="yes"
+                              allow="accelerometer; autoplay; camera; gyroscope; payment; web-share"
+                              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                              onLoad={() => {
+                                setTimeout(() => {
+                                  setLoadedIframes(prev => ({ ...prev, [`mobile-${project.id}`]: true }));
+                                }, 120);
+                              }}
+                              style={{
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                width: `${PHONE_REF_W}px`,
+                                height: `${100 / phoneScale}%`,
+                                transform: `scale(${phoneScale})`,
+                                transformOrigin: 'top left',
+                                border: 'none',
+                                zIndex: 5,
+                                overflowY: 'auto',
+                                overflowX: 'hidden',
+                                scrollbarWidth: 'none',
+                                msOverflowStyle: 'none',
+                                backgroundColor: 'transparent',
+                                opacity: loadedIframes[`mobile-${project.id}`] ? 1 : 0,
+                                transition: 'opacity 0.3s ease',
+                                pointerEvents: isScrolling ? 'none' : 'auto'
+                              }}
+                              loading="eager"
+                            />
                           )}
                         </div>
 
-                        <div style={{ display: 'flex', gap: '0.55rem', flexShrink: 0, width: isMobile ? '100%' : 'auto' }}>
-                          {setSelectedProject && (
-                            <button
-                              onClick={(e) => { e.stopPropagation(); setSelectedProject(project); }}
-                              style={{
-                                padding: isMobile ? '0.6rem 1rem' : '0.7rem 1.2rem',
-                                borderRadius: '100px',
-                                backgroundColor: 'rgba(255,255,255,0.1)',
-                                border: '1px solid rgba(255,255,255,0.2)',
-                                color: '#ffffff',
-                                fontSize: isMobile ? '0.76rem' : '0.84rem',
-                                fontWeight: 700, cursor: 'pointer',
-                                flex: isMobile ? 1 : 'none', textAlign: 'center',
-                                transition: 'background-color 0.2s ease'
-                              }}
-                              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.2)'}
-                              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
-                            >
-                              Case Study
-                            </button>
-                          )}
+                        {/* Safari Bottom Browser Bar */}
+                        <div style={{
+                          backgroundColor: '#1c1c1e',
+                          borderTop: '1px solid rgba(255,255,255,0.08)',
+                          paddingTop: '5px',
+                          paddingBottom: '3px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '3px',
+                          zIndex: 30,
+                          position: 'relative'
+                        }}>
+                          <div style={{
+                            backgroundColor: '#2c2c2e',
+                            margin: '0 8px',
+                            borderRadius: '8px',
+                            padding: '4px 8px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            color: '#ffffff'
+                          }}>
+                            <span style={{ fontSize: '9.5px', fontWeight: 600, opacity: 0.9, flexShrink: 0 }}>AA</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9.5px', fontWeight: 500, color: '#f5f5f7', maxWidth: '75%', overflow: 'hidden' }}>
+                              <Lock size={8.5} strokeWidth={2.4} style={{ opacity: 0.8, flexShrink: 0 }} />
+                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                {cleanUrl}
+                              </span>
+                            </div>
+                            <RotateCw size={9.5} strokeWidth={2.2} style={{ opacity: 0.8, flexShrink: 0 }} />
+                          </div>
 
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            style={{
-                              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                              gap: '0.5rem',
-                              padding: isMobile ? '0.6rem 1.1rem' : '0.7rem 1.4rem',
-                              borderRadius: '100px',
-                              backgroundColor: categoryColor,
-                              color: '#ffffff',
-                              fontSize: isMobile ? '0.76rem' : '0.86rem',
-                              fontWeight: 700, textDecoration: 'none',
-                              flex: isMobile ? 1 : 'none',
-                              cursor: 'pointer',
-                              transition: 'opacity 0.2s ease'
-                            }}
-                            onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
-                            onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-                          >
-                            <span>Visit Website</span>
-                            <ArrowUpRight size={isMobile ? 14 : 16} strokeWidth={2.5} />
-                          </a>
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            padding: '3px 14px 1px',
+                            color: 'rgba(255,255,255,0.85)'
+                          }}>
+                            <ChevronLeft size={14} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <ChevronRight size={14} strokeWidth={2.2} style={{ opacity: 0.35 }} />
+                            <Share size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <BookOpen size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                            <Copy size={13} strokeWidth={2.2} style={{ cursor: 'pointer' }} />
+                          </div>
+
+                          <div style={{
+                            width: '80px',
+                            height: '3px',
+                            borderRadius: '100px',
+                            backgroundColor: '#ffffff',
+                            opacity: 0.75,
+                            margin: '2px auto 1px',
+                            pointerEvents: 'none'
+                          }} />
                         </div>
                       </div>
                     </div>
+
+                    {/* Clean Project Caption Below Phone Dummy */}
+                    <div style={{
+                      marginTop: '0.85rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      opacity: isCurrent ? 1 : 0,
+                      pointerEvents: isCurrent ? 'auto' : 'none',
+                      transition: 'opacity 0.3s ease'
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0f172a' }}>{project.title}</span>
+                        <span style={{
+                          fontSize: '0.62rem',
+                          fontWeight: 700,
+                          color: categoryColor,
+                          backgroundColor: `${categoryColor}15`,
+                          padding: '0.15rem 0.5rem',
+                          borderRadius: '100px'
+                        }}>
+                          {project.category}
+                        </span>
+                      </div>
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          padding: '0.22rem 0.75rem',
+                          borderRadius: '100px',
+                          backgroundColor: '#0f172a',
+                          color: '#ffffff',
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                          transition: 'opacity 0.2s ease'
+                        }}
+                        onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
+                        onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+                      >
+                        <span>Visit Website</span>
+                        <ArrowUpRight size={11} strokeWidth={2.4} />
+                      </a>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  /* ── DESKTOP SCREEN VIEW: STANDALONE MACBOOK DUMMY (REDUCED HEIGHT & FULL LIVE ACCESS) ── */
+                  <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '100%',
+                    position: 'relative'
+                  }}>
+                    {/* MacBook Display Frame (Authentic 16:10 Laptop Screen Ratio) */}
+                    <div style={{
+                      position: 'relative',
+                      width: '100%',
+                      borderRadius: isMobile ? '14px' : '18px 18px 0 0',
+                      backgroundColor: '#0c0d12',
+                      border: '3px solid #334155',
+                      boxShadow: isCurrent 
+                        ? `0 24px 60px -15px ${categoryColor}35, 0 10px 25px rgba(0,0,0,0.15)` 
+                        : '0 10px 25px -10px rgba(0,0,0,0.1)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      overflow: 'hidden',
+                      transition: 'box-shadow 0.3s ease, border-color 0.3s ease'
+                    }}>
+                      {/* MacBook Top Display Bezel with Centered Webcam Dot */}
+                      <div style={{
+                        height: isMobile ? '18px' : '22px',
+                        backgroundColor: '#090a0f',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        position: 'relative',
+                        borderBottom: '1px solid rgba(255,255,255,0.06)',
+                        flexShrink: 0
+                      }}>
+                        <div style={{
+                          width: 4.5,
+                          height: 4.5,
+                          borderRadius: '50%',
+                          backgroundColor: '#0d2238',
+                          border: '0.8px solid #1e293b'
+                        }} />
+                      </div>
+
+                      {/* Clean macOS Safari Browser Chrome Bar */}
+                      <div style={{
+                        height: isMobile ? '28px' : '32px',
+                        backgroundColor: '#16161d',
+                        borderBottom: '1px solid rgba(255,255,255,0.08)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '0 12px',
+                        zIndex: 20,
+                        flexShrink: 0
+                      }}>
+                        {/* macOS Window Traffic Lights */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#ff5f56', display: 'inline-block' }} />
+                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#ffbd2e', display: 'inline-block' }} />
+                          <span style={{ width: 7.5, height: 7.5, borderRadius: '50%', backgroundColor: '#27c93f', display: 'inline-block' }} />
+                        </div>
+
+                        {/* Safari Address Bar Pill (Clean & Centered) */}
+                        <div style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                          backgroundColor: '#0c0d12',
+                          padding: '3px 14px',
+                          borderRadius: '6px',
+                          border: '1px solid rgba(255,255,255,0.08)',
+                          fontSize: '11px',
+                          color: 'rgba(255,255,255,0.7)',
+                          width: 'min(300px, 46%)',
+                          overflow: 'hidden'
+                        }}>
+                          <Lock size={10} color="#22c55e" style={{ flexShrink: 0, opacity: 0.85 }} />
+                          <span style={{ fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {cleanUrl}
+                          </span>
+                        </div>
+
+                        {/* Right: Live Website Status Indicator */}
+                        <div style={{ display: 'flex', alignItems: 'center' }}>
+                          {isCurrent ? (
+                            <div
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                padding: '2px 8px',
+                                borderRadius: '100px',
+                                border: '1px solid rgba(34,197,94,0.3)',
+                                backgroundColor: 'rgba(34,197,94,0.12)',
+                                color: '#4ade80',
+                                fontSize: '10px',
+                                fontWeight: 700
+                              }}
+                            >
+                              <span style={{ width: 4.5, height: 4.5, borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block' }} />
+                              <span>Live Web</span>
+                            </div>
+                          ) : (
+                            <div style={{ width: 48 }} />
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Display Screen Body: Authentic 16:10 MacBook Display Ratio (1280x800) */}
+                      <div style={{
+                        position: 'relative',
+                        width: '100%',
+                        aspectRatio: '16 / 10',
+                        overflow: 'hidden',
+                        backgroundColor: '#06070a'
+                      }}>
+                        {/* High-res Screenshot (Pristine, 0 white flash) */}
+                        <Image
+                          src={project.image?.src || project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 768px) 92vw, 840px"
+                          style={{ objectFit: 'cover', objectPosition: 'top' }}
+                          priority={i <= 1}
+                        />
+
+                        {/* Full Interactive Live Website in 16:10 Desktop Screen */}
+                        {isCurrent && project.link && (
+                          <iframe
+                            src={project.link}
+                            title={`${project.title} Desktop Screen`}
+                            scrolling="yes"
+                            allow="accelerometer; autoplay; camera; gyroscope; payment; web-share"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                            onLoad={() => {
+                              setTimeout(() => {
+                                setLoadedIframes(prev => ({ ...prev, [`desktop-${project.id}`]: true }));
+                              }, 120);
+                            }}
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              left: 0,
+                              width: `${DESKTOP_REF_W}px`,
+                              height: '800px',
+                              transform: `scale(${desktopScale})`,
+                              transformOrigin: 'top left',
+                              border: 'none',
+                              zIndex: 5,
+                              overflowY: 'auto',
+                              overflowX: 'hidden',
+                              backgroundColor: 'transparent',
+                              opacity: loadedIframes[`desktop-${project.id}`] ? 1 : 0,
+                              transition: 'opacity 0.3s ease',
+                              pointerEvents: isScrolling ? 'none' : 'auto'
+                            }}
+                            loading="eager"
+                          />
+                        )}
+                      </div>
+                    </div>
+
+                    {/* MacBook Lower Chin / Base with Thumb Notch */}
+                    {!isMobile && (
+                      <div style={{
+                        width: 'calc(100% + 20px)',
+                        height: '10px',
+                        backgroundColor: '#1e293b',
+                        borderRadius: '0 0 10px 10px',
+                        boxShadow: '0 12px 28px -5px rgba(0,0,0,0.25)',
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        justifyContent: 'center',
+                        position: 'relative',
+                        borderTop: '1px solid #334155'
+                      }}>
+                        <div style={{
+                          width: '76px',
+                          height: '2.5px',
+                          backgroundColor: '#0f172a',
+                          borderRadius: '0 0 3px 3px'
+                        }} />
+                      </div>
+                    )}
+
+                    {/* Editorial Project Info Row Below MacBook (Spacious & Clean) */}
+                    <div style={{
+                      marginTop: '0.85rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      width: '100%',
+                      padding: '0 4px',
+                      opacity: isCurrent ? 1 : 0,
+                      pointerEvents: isCurrent ? 'auto' : 'none',
+                      transition: 'opacity 0.3s ease'
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                        <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
+                          {project.title}
+                        </h3>
+                        <span style={{
+                          fontSize: '0.65rem',
+                          fontWeight: 800,
+                          color: categoryColor,
+                          backgroundColor: `${categoryColor}14`,
+                          border: `1px solid ${categoryColor}25`,
+                          padding: '0.2rem 0.6rem',
+                          borderRadius: '100px',
+                          letterSpacing: '0.06em',
+                          textTransform: 'uppercase'
+                        }}>
+                          {project.category}
+                        </span>
+                      </div>
+
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          color: '#0f172a',
+                          textDecoration: 'none',
+                          padding: '0.32rem 0.85rem',
+                          borderRadius: '100px',
+                          backgroundColor: '#f1f5f9',
+                          border: '1px solid rgba(0,0,0,0.06)',
+                          transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0f172a'; e.currentTarget.style.color = '#ffffff'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.color = '#0f172a'; }}
+                      >
+                        <span>Visit Website</span>
+                        <ArrowUpRight size={13} strokeWidth={2.4} />
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
         </motion.div>
 
-        {/* Dots + hint */}
+        {/* Dots Pagination (Minimal & Clean) */}
         <div style={{
           margin: '0 auto',
           display: 'flex', flexDirection: 'column', alignItems: 'center',
-          gap: '0.4rem', marginTop: isMobile ? '0.65rem' : '1rem', zIndex: 10
+          marginTop: isMobile ? '0.5rem' : '0.8rem', zIndex: 10
         }}>
           <div style={{
             display: 'flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.4rem 0.8rem', borderRadius: '100px',
+            padding: '0.35rem 0.75rem', borderRadius: '100px',
             backgroundColor: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.06)'
           }}>
             {topFeatured.map((proj, i) => {
@@ -450,7 +902,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                   onClick={() => scrollToCard(i)}
                   aria-label={`Go to ${proj.title}`}
                   style={{
-                    height: '8px', width: isCurr ? '28px' : '8px',
+                    height: '7px', width: isCurr ? '26px' : '7px',
                     borderRadius: '100px',
                     backgroundColor: isCurr ? (categoryColors[proj.category] || '#AC58E9') : 'rgba(0,0,0,0.22)',
                     border: 'none', padding: 0, cursor: 'pointer',
@@ -460,9 +912,6 @@ const HorizontalWork = ({ setSelectedProject }) => {
               );
             })}
           </div>
-          <span style={{ fontSize: '0.65rem', color: '#9ca3af', fontWeight: 600, letterSpacing: '0.04em' }}>
-            Scroll or use arrows to navigate
-          </span>
         </div>
       </div>
     </section>
