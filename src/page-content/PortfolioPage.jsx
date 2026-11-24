@@ -45,7 +45,7 @@ const categoryColors = {
 const topFeatured = allFeatured.slice(0, 5);
 const remainingFeatured = allFeatured.slice(5);
 
-const HorizontalWork = ({ setSelectedProject }) => {
+const HorizontalWork = ({ setSelectedProject, isMobile: isMobileProp }) => {
   const targetRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: targetRef,
@@ -53,26 +53,9 @@ const HorizontalWork = ({ setSelectedProject }) => {
   });
   const [activeIndex, setActiveIndex] = useState(0);
   const [deviceView, setDeviceView] = useState('desktop'); // 'desktop' | 'mobile'
-  const [isScrolling, setIsScrolling] = useState(false);
-  const scrollTimerRef = useRef(null);
   const [loadedIframes, setLoadedIframes] = useState({});
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(isMobileProp ?? false);
   const [metrics, setMetrics] = useState({ cardWidth: 980, gap: 42, distance: 4088, padding: 360 });
-
-  // Disable iframe pointer events while scrolling to guarantee 60fps silky smooth carousel motion
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', () => {
-      setIsScrolling(true);
-      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
-      scrollTimerRef.current = setTimeout(() => {
-        setIsScrolling(false);
-      }, 150);
-    });
-    return () => {
-      unsubscribe();
-      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
-    };
-  }, [scrollYProgress]);
 
   useEffect(() => {
     const updateMetrics = () => {
@@ -159,7 +142,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
       id="featured-showcase"
       ref={targetRef} 
       style={{ 
-        height: isMobile ? '280vh' : '360vh', 
+        height: isMobile ? '230vh' : '360vh', 
         position: 'relative', 
         background: '#ffffff', 
         borderTop: '1px solid rgba(0,0,0,0.06)',
@@ -416,10 +399,10 @@ const HorizontalWork = ({ setSelectedProject }) => {
                   position: 'relative',
                   cursor: isCurrent ? 'default' : 'pointer',
                   userSelect: 'none',
-                  transform: `scale(${isCurrent ? 1 : 0.91})`,
-                  opacity: isCurrent ? 1 : 0.35,
-                  transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease',
-                  willChange: 'transform, opacity'
+                  transform: `scale(${isCurrent ? 1 : (isMobile ? 0.96 : 0.91)})`,
+                  opacity: isCurrent ? 1 : (isMobile ? 0.45 : 0.35),
+                  transition: isMobile ? 'opacity 0.25s ease' : 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease',
+                  willChange: 'transform'
                 }}
               >
                 {deviceView === 'mobile' ? (
@@ -541,7 +524,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           overflow: 'hidden',
                           backgroundColor: '#0a0a0f'
                         }}>
-                          {/* High-res Screenshot (ALWAYS visible underneath, zero white flash) */}
+                          {/* High-res Screenshot (Instant, 60fps hardware decoded preview) */}
                           <Image
                             src={project.image?.src || project.image}
                             alt={`${project.title} Phone Preview`}
@@ -551,8 +534,8 @@ const HorizontalWork = ({ setSelectedProject }) => {
                             priority={i <= 1}
                           />
 
-                          {/* Full Interactive Live Website in Phone Dummy */}
-                          {isCurrent && project.link && (
+                          {/* Full Interactive Live Website in Phone Dummy (Desktop Only — Mobile uses 60fps high-res image) */}
+                          {!isMobile && isCurrent && project.link && (
                             <iframe
                               src={project.link}
                               title={`${project.title} iPhone Screen`}
@@ -581,7 +564,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                                 backgroundColor: '#0a0a0f',
                                 opacity: loadedIframes[`mobile-${project.id}`] ? 1 : 0,
                                 transition: 'opacity 0.4s ease',
-                                pointerEvents: isScrolling ? 'none' : 'auto'
+                                pointerEvents: 'auto'
                               }}
                               loading="eager"
                             />
@@ -816,7 +799,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                         overflow: 'hidden',
                         backgroundColor: '#06070a'
                       }}>
-                        {/* High-res Screenshot (Pristine, 0 white flash) */}
+                        {/* High-res Screenshot (Instant, 60fps hardware decoded preview) */}
                         <Image
                           src={project.image?.src || project.image}
                           alt={project.title}
@@ -826,8 +809,8 @@ const HorizontalWork = ({ setSelectedProject }) => {
                           priority={i <= 1}
                         />
 
-                        {/* Full Interactive Live Website in 16:10 Desktop Screen */}
-                        {isCurrent && project.link && (
+                        {/* Full Interactive Live Website in 16:10 Desktop Screen (Desktop Only — Mobile uses 60fps high-res image) */}
+                        {!isMobile && isCurrent && project.link && (
                           <iframe
                             src={project.link}
                             title={`${project.title} Desktop Screen`}
@@ -854,7 +837,7 @@ const HorizontalWork = ({ setSelectedProject }) => {
                               backgroundColor: '#06070a',
                               opacity: loadedIframes[`desktop-${project.id}`] ? 1 : 0,
                               transition: 'opacity 0.4s ease',
-                              pointerEvents: isScrolling ? 'none' : 'auto'
+                              pointerEvents: 'auto'
                             }}
                             loading="eager"
                           />
@@ -1047,6 +1030,7 @@ const RemainingWork = ({ isMobile = false }) => {
   };
 
   useEffect(() => {
+    if (isMobile) return;
     let animationFrameId;
     const speed = 0.8;
 
@@ -1068,7 +1052,7 @@ const RemainingWork = ({ isMobile = false }) => {
       cancelAnimationFrame(animationFrameId);
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
     };
-  }, [isMouseDown, isHovered, isInView]);
+  }, [isMouseDown, isHovered, isInView, isMobile]);
 
   return (
     <section style={{ position: 'relative', zIndex: 20, padding: isMobile ? '8vh 4%' : '10vh 5%', background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
@@ -1501,6 +1485,7 @@ const LandscapeMarquee = ({ videos, setSelectedProject, isMobile }) => {
   };
 
   useEffect(() => {
+    if (isMobile) return;
     let animationFrameId;
     const speed = 0.8;
 
@@ -1514,7 +1499,7 @@ const LandscapeMarquee = ({ videos, setSelectedProject, isMobile }) => {
 
     animationFrameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [isMouseDown, isHovered]);
+  }, [isMouseDown, isHovered, isInView, isMobile]);
 
   return (
     <div 
@@ -1634,7 +1619,7 @@ const PortfolioPage = () => {
         links={[{ text: 'Explore Featured Works ↓', url: '#featured-showcase' }]}
       />
 
-      <HorizontalWork setSelectedProject={setSelectedProject} />
+      <HorizontalWork setSelectedProject={setSelectedProject} isMobile={isMobile} />
       
       <PortfolioTestimonial isMobile={isMobile} />
 

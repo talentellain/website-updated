@@ -7,48 +7,48 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const SERVICES_CONFIG = {
   header: {
-    badge: 'CORE CAPABILITIES',
-    titleMain: 'FULL-STACK',
-    titleAccent: 'SERVICES',
+    badge: 'WHAT WE DO',
+    titleMain: 'Full-Stack',
+    titleAccent: 'Digital Services',
     subtitle:
-      'High-performance engineering, scroll-stopping creative direction, and 360° growth architecture crafted to dominate your category.',
+      'From custom web platforms and mobile apps to brand identity and performance marketing, we engineer digital experiences that drive real revenue.',
     ctaText: 'Start a project',
     ctaHref: '#contact',
   },
   card01: {
     num: '01',
     title: 'WEBSITE DEVELOPMENT',
-    desc: 'Next.js, React & headless platforms engineered for 99/100 speed, SEO dominance, and maximum conversion rates.',
+    desc: 'Custom web apps, Next.js platforms, and e-commerce stores engineered for sub-second speeds, top SEO rankings, and high conversions.',
     href: '/services/website-development',
   },
   card02: {
     num: '02',
     title: 'SOCIAL MEDIA MARKETING',
-    desc: 'Scroll-stopping viral short-form pipelines, algorithmic reach, community scaling, and creator management systems.',
+    desc: 'Targeted organic growth, dynamic short-form content, and community building that convert audience attention into brand equity.',
     href: '/services/social-media-management',
   },
   card03: {
     num: '03',
     title: 'VISUAL IDENTITY & BRANDING',
-    desc: 'Iconic logo design systems, comprehensive brand guidelines, packaging, and kinetic 3D typography for visionary brands.',
+    desc: 'Distinctive logo systems, cohesive brand guidelines, packaging design, and visual assets crafted to make your brand unmistakable.',
     href: '/services/visual-identity',
   },
   card04: {
     num: '04',
     title: 'APP DEVELOPMENT',
-    desc: 'Human-centric, native & cross-platform React Native and Flutter mobile applications for iOS & Android.',
+    desc: 'Native and cross-platform mobile apps for iOS and Android built with React Native and Flutter for flawless user experiences.',
     href: '/app-development',
   },
   card05: {
     num: '05',
     title: 'PRODUCT SHOOT & COMMERCIALS',
-    desc: 'High-end studio product stills, commercial brand films, 4K video reels, and luxury aesthetic direction.',
+    desc: 'Studio product photography, high-definition commercial films, and bespoke creative visuals tailored for modern digital campaigns.',
     href: '/portfolio',
   },
   card06: {
     num: '06',
     title: 'PERFORMANCE & META ADS',
-    desc: 'High-ROAS Meta (Instagram & Facebook) and Google PPC campaigns built to scale acquisition with pure data-driven architecture.',
+    desc: 'Precision Meta and Google PPC campaigns designed to lower customer acquisition costs and scale measurable return on ad spend.',
     href: '/services/social-media-management',
   },
 };
@@ -86,44 +86,49 @@ const SERVICES_THEME_STYLES = `
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #7c3aed;
     background: rgba(124, 58, 237, 0.06);
-    border: 1px solid rgba(124, 58, 237, 0.16);
-    padding: 5px 13px;
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    padding: 5px 14px;
     border-radius: 9999px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     width: fit-content;
   }
 
-  .te-services-title {
-    font-size: clamp(2rem, 4.2vw, 3.15rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #0f1015;
-    line-height: 1.12;
-    margin: 0 0 12px 0;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  .te-services-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #7c3aed;
+    display: inline-block;
   }
 
-  .te-services-title .te-serif-italic {
-    font-family: 'Bespoke Serif', Georgia, serif !important;
-    font-style: italic !important;
-    font-weight: 400;
+  .te-services-title {
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
     color: #0f1015;
-    padding-left: 0.05em;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0 0 14px 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .te-services-title .te-gradient-text {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .te-services-sub {
-    font-size: clamp(14px, 1.05vw, 15.5px);
+    font-size: clamp(14.5px, 1.1vw, 16px);
     line-height: 1.65;
     color: #475569;
     margin: 0;
-    max-width: 530px;
+    max-width: 540px;
     font-weight: 400;
     letter-spacing: -0.01em;
   }
@@ -469,16 +474,15 @@ export default function Services() {
         <div className="te-services-header">
           <div className="te-services-header-left">
             <div className="te-services-badge">
-              <span>✦</span>
+              <span className="te-services-badge-dot" />
               <span>{header.badge}</span>
-              <span>✦</span>
             </div>
 
             <h2 className="te-services-title">
               {header.titleMain}{' '}
-              <em className="te-serif-italic" style={{ fontStyle: 'italic', fontWeight: 400 }}>
+              <span className="te-gradient-text">
                 {header.titleAccent}
-              </em>
+              </span>
             </h2>
 
             <p className="te-services-sub">{header.subtitle}</p>
@@ -522,14 +526,14 @@ export default function Services() {
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: 'flex', flex: 1 }}
             >
-              <Link href={card03.href} className="te-card-highlight te-card-03">
+              <Link href={card03.href} className="te-card-light te-card-03">
                 <div className="te-card-top-row">
-                  <div className="te-badge-circle-inverted">{card03.num}</div>
-                  <ArrowUpRight size={18} style={{ color: 'rgba(255,255,255,0.7)' }} />
+                  <div className="te-badge-circle">{card03.num}</div>
+                  <ArrowUpRight size={18} className="te-arrow-hint" />
                 </div>
                 <div>
-                  <h3 className="te-card-title-inverted">{card03.title}</h3>
-                  <p className="te-card-desc-inverted">{card03.desc}</p>
+                  <h3 className="te-card-title-light">{card03.title}</h3>
+                  <p className="te-card-desc-light">{card03.desc}</p>
                 </div>
               </Link>
             </motion.div>
@@ -654,16 +658,16 @@ export default function Services() {
               </Link>
             </div>
 
-            {/* Card 03 (Highlight) */}
+            {/* Card 03 */}
             <div className="te-mobile-card-wrapper">
-              <Link href={card03.href} className="te-card-highlight">
+              <Link href={card03.href} className="te-card-light">
                 <div className="te-card-top-row">
-                  <div className="te-badge-circle-inverted">{card03.num}</div>
-                  <ArrowUpRight size={18} style={{ color: 'rgba(255,255,255,0.7)' }} />
+                  <div className="te-badge-circle">{card03.num}</div>
+                  <ArrowUpRight size={18} className="te-arrow-hint" />
                 </div>
                 <div>
-                  <h3 className="te-card-title-inverted">{card03.title}</h3>
-                  <p className="te-card-desc-inverted">{card03.desc}</p>
+                  <h3 className="te-card-title-light">{card03.title}</h3>
+                  <p className="te-card-desc-light">{card03.desc}</p>
                 </div>
               </Link>
             </div>
