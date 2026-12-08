@@ -130,24 +130,15 @@ const ServiceFAQ = ({ faqs, isMobile }) => {
   const [openIndex, setOpenIndex] = useState(0);
   if (!faqs || faqs.length === 0) return null;
   return (
-    <div style={{ 
-      maxWidth: '1400px', 
-      margin: '0 auto', 
-      display: 'flex', 
-      flexDirection: isMobile ? 'column' : 'row', 
-      gap: isMobile ? '3rem' : '8rem', 
-      alignItems: 'flex-start',
-      padding: isMobile ? '0 5%' : '0' 
-    }}>
+    <div className="te-svc-faq-layout" style={{ padding: isMobile ? '0 5%' : '0' }}>
       {/* Left Column: Title & CTA */}
-      <div style={{ 
-        flex: isMobile ? 'none' : '1.5', 
-        width: '100%',
-        position: isMobile ? 'static' : 'sticky', 
-        top: '100px',
-        textAlign: isMobile ? 'center' : 'left',
-        marginBottom: isMobile ? '2rem' : '0'
-      }}>
+      <div
+        className="te-svc-faq-left"
+        style={{
+          textAlign: isMobile ? 'center' : 'left',
+          marginBottom: isMobile ? '1rem' : '0',
+        }}
+      >
         <h2 style={{ 
           fontSize: isMobile ? 'clamp(1.8rem, 8vw, 2.4rem)' : 'clamp(2.5rem, 5vw, 4.5rem)', 
           fontWeight: 900, 
@@ -412,11 +403,12 @@ const ServicePage = ({ customServiceId, customCityName }) => {
   const params = useParams();
   const id = customServiceId || params?.id;
   const service = servicesData.find(s => s.id === id);
-  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth <= 968 : false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const handleResize = () => setIsMobile(window.innerWidth <= 968);
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [id]);
@@ -518,7 +510,7 @@ const ServicePage = ({ customServiceId, customCityName }) => {
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 850, marginTop: '0.4rem', color: '#0f1015', fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Transparent Investment</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1.2rem', alignItems: 'stretch' }}>{service.plans.map((p, i) => <PricingCard key={i} plan={p} idx={i} isMobile={isMobile} service={service} />)}</div>
+          <div className="te-svc-pricing-grid">{service.plans.map((p, i) => <PricingCard key={i} plan={p} idx={i} isMobile={isMobile} service={service} />)}</div>
         </div>
       </section>
 
@@ -530,6 +522,15 @@ const ServicePage = ({ customServiceId, customCityName }) => {
       
 
       <style>{`
+        .te-svc-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+        @media (max-width: 1024px) { .te-svc-pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .te-svc-pricing-grid { grid-template-columns: 1fr; } }
+        .te-svc-faq-layout { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: row; gap: 6rem; align-items: flex-start; }
+        .te-svc-faq-left { flex: 1.5; width: 100%; position: sticky; top: 100px; }
+        @media (max-width: 900px) {
+          .te-svc-faq-layout { flex-direction: column; gap: 2.5rem; }
+          .te-svc-faq-left { flex: none; position: static; }
+        }
         .services-grid-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
         @media (max-width: 1024px) { .services-grid-new { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .services-grid-new { grid-template-columns: 1fr; } }

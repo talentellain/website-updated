@@ -395,6 +395,12 @@ const TALENT_ELLA_AVANDE_STYLES = `
     }
   }
 
+  @media (max-width: 900px) {
+    .te-av-top-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 680px) {
     .te-av-nav-grid {
       grid-template-columns: 1fr;
@@ -531,9 +537,9 @@ const Footer = () => {
           <div className="te-av-nav-col">
             <h3 className="te-av-col-title">Legal:</h3>
             <ul className="te-av-col-list">
-              <li><Link href="/services">Term</Link></li>
-              <li><Link href="/services">Policy</Link></li>
-              <li><Link href="/services">Cookies</Link></li>
+              <li><Link href="/#contact">Terms</Link></li>
+              <li><Link href="/#contact">Privacy Policy</Link></li>
+              <li><Link href="/#contact">Cookies</Link></li>
             </ul>
           </div>
 

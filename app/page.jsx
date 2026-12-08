@@ -1,8 +1,6 @@
 import HomePage from '../src/page-content/Home'
 import { homepageFAQs } from '../src/data/servicesData'
 
-export const dynamic = 'force-dynamic'
-
 const SITE_URL = 'https://www.talentella.in'
 
 export const metadata = {

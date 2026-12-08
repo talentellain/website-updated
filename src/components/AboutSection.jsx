@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
 const ABOUT_STYLES = `
   .te-about-section {
@@ -79,7 +79,32 @@ const ABOUT_STYLES = `
     margin: 0;
   }
 
+  .te-about-video-section {
+    background-color: #ffffff;
+    padding: clamp(2rem, 4vw, 3.5rem) 0 1rem 0;
+  }
+
+  .te-about-video-frame {
+    width: 95%;
+    max-width: 1400px;
+    aspect-ratio: 21 / 9;
+    min-height: 280px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    background-color: #f0f2f5;
+  }
+
   @media (max-width: 768px) {
+    .te-about-video-frame {
+      width: 92%;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      border-radius: 16px;
+    }
+
     .te-about-label {
       font-size: 11px;
       margin-bottom: 12px;
@@ -98,47 +123,44 @@ const ABOUT_STYLES = `
 `;
 
 const AboutSection = () => {
+  const videoWrapRef = useRef(null);
   const videoRef = useRef(null);
+  const isNearViewport = useInView(videoWrapRef, { once: true, margin: '250px' });
+  const isVisible = useInView(videoWrapRef, { amount: 0.15 });
 
   useEffect(() => {
-    // Force play the video to bypass browser autoplay restrictions
-    if (videoRef.current) {
-      videoRef.current.play().catch((error) => {
-        console.log('Video autoplay failed:', error);
-      });
+    const videoEl = videoRef.current;
+    if (!videoEl || !isNearViewport) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isVisible && !prefersReducedMotion) {
+      videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
     }
-  }, []);
+  }, [isNearViewport, isVisible]);
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: ABOUT_STYLES }} />
 
       {/* ── VIDEO SECTION ── */}
-      <section style={{ backgroundColor: '#ffffff', padding: '3.5rem 0 1rem 0' }}>
-        <div
-          style={{
-            width: '95%',
-            maxWidth: '1400px',
-            aspectRatio: '21/9',
-            minHeight: '280px',
-            margin: '0 auto',
-            position: 'relative',
-            borderRadius: '24px',
-            overflow: 'hidden',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.08)',
-            backgroundColor: '#f0f2f5',
-          }}
-        >
-          <video
-            ref={videoRef}
-            src="/video/Ropes_weaving_with_marketing_terms_202607100004.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+      <section className="te-about-video-section">
+        <div ref={videoWrapRef} className="te-about-video-frame">
+          {isNearViewport && (
+            <video
+              ref={videoRef}
+              src="/video/Ropes_weaving_with_marketing_terms_202607100004.mp4"
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          )}
         </div>
       </section>
 

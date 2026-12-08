@@ -8,13 +8,21 @@ const SmoothScroll = ({ children }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Completely disable Lenis on mobile devices to prevent JS scrolling lag
-    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-      return;
+    if (typeof window === 'undefined') return undefined;
+
+    const isSmallOrTouch =
+      window.innerWidth <= 1024 ||
+      window.matchMedia('(pointer: coarse)').matches;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (isSmallOrTouch || prefersReducedMotion) {
+      return undefined;
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -39,6 +47,12 @@ const SmoothScroll = ({ children }) => {
       lenis.destroy();
       window.lenis = null;
     };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.lenis) {
+      window.lenis.scrollTo(0, { immediate: true });
+    }
   }, [pathname]);
 
   return <>{children}</>;

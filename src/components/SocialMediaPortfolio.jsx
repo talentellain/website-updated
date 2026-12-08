@@ -1,55 +1,140 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { X, ArrowUpRight } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
+
+const getPosterUrl = (item) => {
+  if (item?.image) return item.image?.src || item.image;
+  const content = item?.content;
+  if (!content) return undefined;
+  if (content.includes('cloudinary.com')) {
+    let poster = content.replace(/\.mp4$/, '.jpg');
+    if (poster.includes('/video/upload/')) {
+      poster = poster.replace('/video/upload/', '/video/upload/so_1.0/');
+    }
+    return poster;
+  }
+  return undefined;
+};
+
+const PortfolioVideoTile = ({ item, isLandscape, onSelect }) => {
+  const tileRef = useRef(null);
+  const videoRef = useRef(null);
+  const isNearViewport = useInView(tileRef, { once: true, margin: '250px' });
+  const isVisible = useInView(tileRef, { amount: 0.2 });
+  const posterUrl = useMemo(() => getPosterUrl(item), [item]);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl || !isNearViewport) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isVisible && !prefersReducedMotion) {
+      videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
+    }
+  }, [isNearViewport, isVisible]);
+
+  return (
+    <div
+      ref={tileRef}
+      onClick={() => onSelect(item.id)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(item.id);
+        }
+      }}
+      className={`portfolio-bento-card ${
+        isLandscape ? 'portfolio-card-landscape' : 'portfolio-card-portrait'
+      }`}
+    >
+      {item.type === 'video' ? (
+        isNearViewport ? (
+          <video
+            ref={videoRef}
+            src={item.content}
+            poster={posterUrl}
+            loop
+            muted
+            playsInline
+            preload="none"
+            className="portfolio-card-video"
+          />
+        ) : null
+      ) : (
+        <img
+          src={item.content}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          className="portfolio-card-video"
+        />
+      )}
+      <div className="portfolio-card-overlay" />
+
+      <div className="portfolio-card-text">
+        <span className="portfolio-card-category">
+          {item.category || 'VIDEO PRODUCTION'}
+        </span>
+        <h3 className="portfolio-card-title">{item.title}</h3>
+        {item.description && (
+          <p className="portfolio-card-desc">{item.description}</p>
+        )}
+      </div>
+
+      <div className="portfolio-card-arrow">
+        <ArrowUpRight size={18} />
+      </div>
+    </div>
+  );
+};
 
 const SocialMediaPortfolio = ({ portfolio }) => {
   const [selectedId, setSelectedId] = useState(null);
 
-  // Interweave portrait and landscape items into a perfectly balanced grid pattern
+  useEffect(() => {
+    if (!selectedId) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedId(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedId]);
+
+  // Interweave portrait and landscape items into a balanced grid pattern
   const mixedPortfolio = useMemo(() => {
     if (!portfolio || portfolio.length === 0) return [];
-    
-    const portraits = [...portfolio.filter(item => item.orientation !== 'landscape')];
-    const landscapes = [...portfolio.filter(item => item.orientation === 'landscape')];
-    
+
+    const portraits = [...portfolio.filter((item) => item.orientation !== 'landscape')];
+    const landscapes = [...portfolio.filter((item) => item.orientation === 'landscape')];
+
     const mixed = [];
     let pIdx = 0;
     let lIdx = 0;
 
-    // Define a repeating layout structure that matches grid slots:
-    // Row 1: Portrait (1 col) + Landscape (2 cols)
     if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
     if (landscapes[lIdx]) mixed.push(landscapes[lIdx++]);
 
-    // Row 2: Landscape (2 cols) + Portrait (1 col)
     if (landscapes[lIdx]) mixed.push(landscapes[lIdx++]);
     if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
 
-    // Row 3: 3 Portraits (1 col each)
     for (let i = 0; i < 3; i++) {
       if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
     }
 
-    // Row 4: Landscape (2 cols) + Portrait (1 col)
-    if (landscapes[lIdx]) mixed.push(landscapes[lIdx++]);
-    if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
-
-    // Row 5: Portrait (1 col) + Landscape (2 cols)
-    if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
-    if (landscapes[lIdx]) mixed.push(landscapes[lIdx++]);
-
-    // Row 6: 3 Portraits (1 col each)
-    for (let i = 0; i < 3; i++) {
-      if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
-    }
-
-    // Row 7: Landscape (2 cols) + Portrait (1 col)
-    if (landscapes[lIdx]) mixed.push(landscapes[lIdx++]);
-    if (portraits[pIdx]) mixed.push(portraits[pIdx++]);
-
-    // Append any leftover items dynamically
     while (pIdx < portraits.length) {
       mixed.push(portraits[pIdx++]);
     }
@@ -62,12 +147,11 @@ const SocialMediaPortfolio = ({ portfolio }) => {
 
   if (!portfolio || portfolio.length === 0) return null;
 
-  const selectedItem = portfolio.find(item => item.id === selectedId);
+  const selectedItem = portfolio.find((item) => item.id === selectedId);
+  const selectedIsLandscape = selectedItem?.orientation === 'landscape';
 
   return (
     <div style={{ position: 'relative', width: '100%', backgroundColor: 'transparent', padding: '30px 0' }}>
-      
-      {/* Local CSS Stylesheet to guarantee dynamic orientation rendering and perfect grid pack flow */}
       <style dangerouslySetInnerHTML={{ __html: `
         .portfolio-grid-container {
           display: grid;
@@ -229,62 +313,21 @@ const SocialMediaPortfolio = ({ portfolio }) => {
           .portfolio-card-portrait, .portfolio-card-landscape {
             grid-column: span 1 !important;
             grid-row: span 1 !important;
-            min-height: 280px !important;
+            min-height: 260px !important;
           }
         }
       ` }} />
 
       {/* Bento Grid Layout Container */}
       <div className="portfolio-grid-container select-none">
-        {mixedPortfolio.map((item) => {
-          const isLandscape = item.orientation === 'landscape';
-          return (
-            <div 
-              key={item.id}
-              onClick={() => setSelectedId(item.id)}
-              className={`portfolio-bento-card ${isLandscape ? 'portfolio-card-landscape' : 'portfolio-card-portrait'}`}
-            >
-              {item.type === 'video' ? (
-                <video 
-                  src={item.content}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="portfolio-card-video"
-                />
-              ) : (
-                <img 
-                  src={item.content} 
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="portfolio-card-video"
-                />
-              )}
-              <div className="portfolio-card-overlay" />
-              
-              <div className="portfolio-card-text">
-                <span className="portfolio-card-category">
-                  {item.category || 'VIDEO PRODUCTION'}
-                </span>
-                <h3 className="portfolio-card-title">
-                  {item.title}
-                </h3>
-                {item.description && (
-                  <p className="portfolio-card-desc">
-                    {item.description}
-                  </p>
-                )}
-              </div>
-              
-              <div className="portfolio-card-arrow">
-                <ArrowUpRight size={18} />
-              </div>
-            </div>
-          );
-        })}
+        {mixedPortfolio.map((item) => (
+          <PortfolioVideoTile
+            key={item.id}
+            item={item}
+            isLandscape={item.orientation === 'landscape'}
+            onSelect={setSelectedId}
+          />
+        ))}
       </div>
 
       {/* Pop-out Modal Overlay and Video Player */}
@@ -296,90 +339,87 @@ const SocialMediaPortfolio = ({ portfolio }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedId(null)}
-              style={{ 
-                position: 'fixed', 
-                inset: 0, 
-                backgroundColor: 'rgba(0,0,0,0.95)', 
-                backdropFilter: 'blur(20px)',
-                zIndex: 1000 
+              style={{
+                position: 'fixed',
+                inset: 0,
+                backgroundColor: 'rgba(0,0,0,0.92)',
+                backdropFilter: 'blur(16px)',
+                zIndex: 1000,
               }}
             />
-            <div style={{ 
-              position: 'fixed', 
-              inset: 0, 
-              zIndex: 1001, 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              pointerEvents: 'none',
-              padding: '2rem'
-            }}>
+            <div
+              style={{
+                position: 'fixed',
+                inset: 0,
+                zIndex: 1001,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+                padding: 'clamp(14px, 3vw, 32px)',
+              }}
+            >
               <motion.div
-                layoutId={selectedId}
-                style={{ 
-                  width: '90%', 
-                  maxWidth: '450px', 
-                  aspectRatio: '9/16',
-                  borderRadius: '32px',
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                style={{
+                  width: '100%',
+                  maxWidth: selectedIsLandscape ? '920px' : '420px',
+                  aspectRatio: selectedIsLandscape ? '16 / 9' : '9 / 16',
+                  maxHeight: '85vh',
+                  borderRadius: '24px',
                   overflow: 'hidden',
-                  backgroundColor: '#111',
+                  backgroundColor: '#0b0b0e',
                   pointerEvents: 'auto',
                   position: 'relative',
-                  boxShadow: '0 40px 100px rgba(0,0,0,1)'
+                  boxShadow: '0 32px 90px rgba(0,0,0,0.85)',
                 }}
               >
                 {selectedItem.type === 'video' ? (
-                  <video 
-                    src={selectedItem.content} 
-                    autoPlay 
+                  <video
+                    src={selectedItem.content}
+                    autoPlay
                     controls
+                    playsInline
                     preload="metadata"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 ) : (
-                  <img src={selectedItem.content} alt={selectedItem.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" decoding="async" />
+                  <img
+                    src={selectedItem.content}
+                    alt={selectedItem.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 )}
-                
+
                 {/* Modal Close Button */}
-                <button 
+                <button
+                  type="button"
                   onClick={() => setSelectedId(null)}
+                  aria-label="Close video"
                   style={{
                     position: 'absolute',
-                    top: '1.5rem',
-                    right: '1.5rem',
+                    top: '1rem',
+                    right: '1rem',
                     width: '40px',
                     height: '40px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(0,0,0,0.5)',
-                    border: '1px solid rgba(255,255,255,0.2)',
+                    backgroundColor: 'rgba(0,0,0,0.65)',
+                    border: '1px solid rgba(255,255,255,0.28)',
                     color: 'white',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    backdropFilter: 'blur(10px)'
+                    backdropFilter: 'blur(10px)',
+                    zIndex: 10,
                   }}
                 >
                   <X size={20} />
                 </button>
-
-                {/* Modal Content Info */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: '2.5rem',
-                    background: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)'
-                  }}
-                >
-                  <h3 style={{ color: 'white', margin: 0, fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.02em' }}>{selectedItem.title}</h3>
-                  <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1rem', marginTop: '0.75rem', lineHeight: 1.5 }}>{selectedItem.description}</p>
-                </motion.div>
               </motion.div>
             </div>
           </>

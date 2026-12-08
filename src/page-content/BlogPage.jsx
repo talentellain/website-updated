@@ -174,7 +174,7 @@ const BlogPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
-                style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.5rem' }}
+                style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))', gap: '1.5rem' }}
               >
                 {filtered.map((post, i) => (
                   <BlogCard key={post.id} post={post} index={i} />

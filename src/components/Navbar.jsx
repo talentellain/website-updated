@@ -132,6 +132,10 @@ const UNIVERSAL_NAVBAR_STYLES = `
   /* Mobile Toggle & Sheet */
   .te-univ-mobile-toggle {
     display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 42px;
     background-color: #0f1015;
     color: #ffffff;
     border-radius: 9999px;
@@ -222,6 +226,21 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Escape key & body scroll lock when mobile menu is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleContactClick = (e) => {
     e.preventDefault();
     if (pathname === '/') {
@@ -249,6 +268,9 @@ export default function Navbar() {
             <img
               src={logo?.src || logo}
               alt="TalentElla"
+              width={126}
+              height={38}
+              decoding="async"
               className="te-univ-logo-img"
             />
           </Link>
@@ -307,10 +329,14 @@ export default function Navbar() {
               <img
                 src={logo?.src || logo}
                 alt="TalentElla"
+                width={113}
+                height={34}
+                decoding="async"
                 style={{ height: '34px', width: 'auto', mixBlendMode: 'multiply' }}
               />
               <button
                 onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
                 style={{
                   width: '32px',
                   height: '32px',

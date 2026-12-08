@@ -441,7 +441,7 @@ const SERVICES_THEME_STYLES = `
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       padding: 10px clamp(18px, 4vw, 24px) 24px clamp(18px, 4vw, 24px);
-      margin: 0 -20px;
+      margin: 0 calc(-1 * clamp(20px, 4vw, 36px));
     }
 
     .te-services-mobile-track::-webkit-scrollbar {
@@ -457,7 +457,8 @@ const SERVICES_THEME_STYLES = `
     .te-mobile-card-wrapper .te-card-light,
     .te-mobile-card-wrapper .te-card-highlight {
       width: 100%;
-      height: 250px;
+      min-height: 235px;
+      height: auto;
     }
   }
 `;

@@ -1,7 +1,9 @@
 import BlogPostPageContent from '../../../src/page-content/BlogPostPage'
 import { blogPosts } from '../../../src/data/blogData'
 
-export const dynamic = 'force-dynamic'
+export async function generateStaticParams() {
+  return blogPosts.map((p) => ({ id: String(p.id) }))
+}
 
 const SITE_URL = 'https://www.talentella.in'
 

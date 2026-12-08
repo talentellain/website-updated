@@ -1,7 +1,9 @@
 import ServicePageContent from '../../../src/page-content/ServicePage'
 import { servicesData } from '../../../src/data/servicesData'
 
-export const dynamic = 'force-dynamic'
+export async function generateStaticParams() {
+  return servicesData.map((s) => ({ id: String(s.id) }))
+}
 
 const SITE_URL = 'https://www.talentella.in'
 
@@ -17,10 +19,10 @@ export async function generateMetadata({ params }) {
     title: pageTitle,
     description: metaDesc,
     alternates: {
-      canonical: `${SITE_URL}/services/${params.id}`,
+      canonical: `${SITE_URL}/services/${resolvedParams.id}`,
     },
     openGraph: {
-      url: `${SITE_URL}/services/${params.id}`,
+      url: `${SITE_URL}/services/${resolvedParams.id}`,
       title: pageTitle,
       description: metaDesc,
     },
@@ -65,7 +67,7 @@ export default async function ServicePage({ params }) {
   const service = servicesData.find((s) => s.id === resolvedParams.id)
   if (!service) return <ServicePageContent />
 
-  const schemas = [generateServiceSchema(service, params.id)]
+  const schemas = [generateServiceSchema(service, resolvedParams.id)]
   const faqSchema = generateFAQSchema(service.faqs)
   if (faqSchema) schemas.push(faqSchema)
 

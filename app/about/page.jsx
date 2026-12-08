@@ -1,7 +1,5 @@
 import AboutPageContent from '../../src/page-content/AboutPage'
 
-export const dynamic = 'force-dynamic'
-
 const SITE_URL = 'https://www.talentella.in'
 
 export const metadata = {

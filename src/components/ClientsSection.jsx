@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 const row1Logos = [
   { id: 1, name: 'Brand R.Comm', src: '/clients-logos/brand-rcomm-new.png', isWhite: false },
@@ -203,7 +204,7 @@ const ClientsSection = () => {
         .te-marquee-track {
           display: flex;
           align-items: center;
-          gap: 18px;
+          gap: clamp(18px, 2vw, 32px);
           width: max-content;
           will-change: transform;
         }
@@ -240,7 +241,7 @@ const ClientsSection = () => {
 
         /* ── Minimalist Logo Tiles ── */
         .te-logo-card {
-          width: clamp(180px, 16vw, 220px);
+          width: clamp(190px, 19vw, 320px);
           height: 88px;
           background: #ffffff;
           border: 1px solid rgba(0, 0, 0, 0.07);
@@ -263,31 +264,28 @@ const ClientsSection = () => {
         }
 
         .te-logo-img {
-          max-height: 44px;
-          max-width: 140px;
+          max-height: 50px;
+          max-width: 160px;
           width: auto;
           height: auto;
           object-fit: contain;
-          filter: grayscale(100%);
-          opacity: 0.65;
-          transition: all 0.3s ease;
+          opacity: 1;
+          transition: transform 0.3s ease;
         }
 
         .te-logo-card:hover .te-logo-img {
-          filter: grayscale(0%);
-          opacity: 1;
-          transform: scale(1.04);
+          transform: scale(1.05);
         }
 
         /* White logo inverted for crisp contrast */
         .te-logo-img-darkened {
-          filter: brightness(0) grayscale(100%);
-          opacity: 0.6;
+          filter: brightness(0) saturate(100%);
+          opacity: 0.92;
         }
 
         .te-logo-card:hover .te-logo-img-darkened {
-          filter: brightness(0);
-          opacity: 0.95;
+          filter: brightness(0) saturate(100%);
+          opacity: 1;
           transform: scale(1.04);
         }
 
@@ -398,13 +396,15 @@ const ClientsSection = () => {
         {/* Track 1: Gliding to LEFT */}
         <div className="te-marquee-row" aria-label="Client logos row 1">
           <div className="te-marquee-track te-marquee-left">
-            {[...row1Logos, ...row1Logos, ...row1Logos, ...row1Logos].map((item, idx) => (
+            {[...row1Logos, ...row1Logos].map((item, idx) => (
               <div key={`r1-${idx}`} className="te-logo-card">
-                <img
+                <Image
                   src={item.src}
                   alt={`${item.name} Client Logo`}
+                  width={160}
+                  height={50}
+                  sizes="160px"
                   className={`te-logo-img ${item.isWhite ? 'te-logo-img-darkened' : ''}`}
-                  loading="lazy"
                 />
               </div>
             ))}
@@ -414,13 +414,15 @@ const ClientsSection = () => {
         {/* Track 2: Gliding to RIGHT */}
         <div className="te-marquee-row" aria-label="Client logos row 2">
           <div className="te-marquee-track te-marquee-right">
-            {[...row2Logos, ...row2Logos, ...row2Logos, ...row2Logos].map((item, idx) => (
+            {[...row2Logos, ...row2Logos].map((item, idx) => (
               <div key={`r2-${idx}`} className="te-logo-card">
-                <img
+                <Image
                   src={item.src}
                   alt={`${item.name} Client Logo`}
+                  width={160}
+                  height={50}
+                  sizes="160px"
                   className={`te-logo-img ${item.isWhite ? 'te-logo-img-darkened' : ''}`}
-                  loading="lazy"
                 />
               </div>
             ))}

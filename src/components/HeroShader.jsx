@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 
 const DynamicShaderView = dynamic(
@@ -40,44 +40,63 @@ const DynamicShaderView = dynamic(
   { ssr: false }
 );
 
+const AMBIENT_FALLBACK_STYLE = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 10,
+  pointerEvents: 'none',
+  width: '100%',
+  height: '100%',
+  overflow: 'hidden',
+  background:
+    'radial-gradient(circle at 75% 30%, rgba(124, 58, 237, 0.14), transparent 52%), radial-gradient(circle at 20% 75%, rgba(168, 85, 247, 0.10), transparent 50%), #EFEFEF',
+};
+
 export default function HeroShader() {
-  const [mounted, setMounted] = useState(false);
+  const containerRef = useRef(null);
+  const [eligible, setEligible] = useState(false);
+  const [inViewport, setInViewport] = useState(true);
 
   useEffect(() => {
-    setMounted(true);
+    if (typeof window === 'undefined') return undefined;
+
+    const checkEligibility = () => {
+      const isDesktop = window.innerWidth > 768;
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      const saveData = Boolean(navigator.connection?.saveData);
+      setEligible(isDesktop && !prefersReducedMotion && !saveData);
+    };
+
+    checkEligibility();
+    window.addEventListener('resize', checkEligibility);
+    return () => window.removeEventListener('resize', checkEligibility);
   }, []);
 
-  if (!mounted) {
-    return (
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 10,
-          pointerEvents: 'none',
-          width: '100%',
-          height: '100%',
-          backgroundColor: '#EFEFEF',
-        }}
-        aria-hidden="true"
-      />
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInViewport(entry.isIntersecting);
+        }
+      },
+      { threshold: 0 }
     );
-  }
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const shouldRenderWebGL = eligible && inViewport;
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 10,
-        pointerEvents: 'none',
-        width: '100%',
-        height: '100%',
-        overflow: 'hidden',
-      }}
-      aria-hidden="true"
-    >
-      <DynamicShaderView />
+    <div ref={containerRef} style={AMBIENT_FALLBACK_STYLE} aria-hidden="true">
+      {shouldRenderWebGL && <DynamicShaderView />}
     </div>
   );
 }

@@ -212,7 +212,8 @@ const RelatedServices = ({ currentId, isMobile }) => {
 const AppPage = () => {
   const router = useRouter();
   const [isMobile, setIsMobile] = useState(false);
-  const [expandedIndex, setExpandedIndex] = useState(null);
+  const [expandedPlanIndex, setExpandedPlanIndex] = useState(null);
+  const [expandedFaqIndex, setExpandedFaqIndex] = useState(null);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth <= 768);
@@ -295,7 +296,7 @@ const AppPage = () => {
       </section>
 
       <section style={{ padding: isMobile ? '60px 5%' : '80px 5%', backgroundColor: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '1.2rem', maxWidth: '1000px', margin: '0 auto', alignItems: 'stretch' }}>
+        <div className="te-app-pricing-grid">
           {plans.map((plan, i) => {
             const isPopular = i === 1;
             return (
@@ -306,7 +307,7 @@ const AppPage = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.6 }}
                 whileHover={isMobile ? {} : { y: -8 }}
-                onClick={() => isMobile && setExpandedIndex(expandedIndex === i ? null : i)}
+                onClick={() => isMobile && setExpandedPlanIndex(expandedPlanIndex === i ? null : i)}
                 style={{
                   backgroundColor: isPopular ? '#faf5ff' : '#ffffff',
                   borderRadius: '16px',
@@ -349,7 +350,7 @@ const AppPage = () => {
                   <span style={{ fontSize: '0.7rem', color: '#555562', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{plan.delivery}</span>
                 </div>
 
-                {(!isMobile || expandedIndex === i) && (
+                {(!isMobile || expandedPlanIndex === i) && (
                   <motion.div
                     initial={isMobile ? { height: 0, opacity: 0 } : {}}
                     animate={isMobile ? { height: 'auto', opacity: 1 } : {}}
@@ -401,7 +402,7 @@ const AppPage = () => {
                   </motion.div>
                 )}
 
-                {isMobile && expandedIndex !== i && (
+                {isMobile && expandedPlanIndex !== i && (
                   <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px dashed rgba(0,0,0,0.08)', textAlign: 'center', fontSize: '0.75rem', color: '#AC58E9', fontWeight: 600 }}>
                     Tap to view details
                   </div>
@@ -433,16 +434,16 @@ const AppPage = () => {
           <div style={{ flex: isMobile ? 'none' : '2.5', width: '100%', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
             {faqs.map((faq, idx) => (
               <div key={idx} style={{ borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
-                <button onClick={() => setExpandedIndex(expandedIndex === idx ? null : idx)} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: isMobile ? '2.2rem 0' : '2rem 0', background: 'none', border: 'none', cursor: 'pointer', color: '#0f1015', textAlign: 'left' }}>
-                  <h3 style={{ fontSize: isMobile ? '0.9rem' : '0.95rem', fontWeight: 800, margin: 0, color: expandedIndex === idx ? '#AC58E9' : '#0f1015', textTransform: 'uppercase', maxWidth: '85%', transition: '0.3s ease', lineHeight: 1.4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                <button onClick={() => setExpandedFaqIndex(expandedFaqIndex === idx ? null : idx)} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: isMobile ? '2.2rem 0' : '2rem 0', background: 'none', border: 'none', cursor: 'pointer', color: '#0f1015', textAlign: 'left' }}>
+                  <h3 style={{ fontSize: isMobile ? '0.9rem' : '0.95rem', fontWeight: 800, margin: 0, color: expandedFaqIndex === idx ? '#AC58E9' : '#0f1015', textTransform: 'uppercase', maxWidth: '85%', transition: '0.3s ease', lineHeight: 1.4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                     {faq.q}
                   </h3>
-                  <span style={{ fontSize: '1.2rem', color: expandedIndex === idx ? '#AC58E9' : 'rgba(0,0,0,0.25)', fontWeight: 300, transition: '0.3s ease' }}>
-                    {expandedIndex === idx ? '−' : '+'}
+                  <span style={{ fontSize: '1.2rem', color: expandedFaqIndex === idx ? '#AC58E9' : 'rgba(0,0,0,0.25)', fontWeight: 300, transition: '0.3s ease' }}>
+                    {expandedFaqIndex === idx ? '−' : '+'}
                   </span>
                 </button>
                 <AnimatePresence>
-                  {expandedIndex === idx && (
+                  {expandedFaqIndex === idx && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
                       <p style={{ color: '#555562', fontSize: '0.9rem', lineHeight: 1.6, paddingBottom: isMobile ? '2.2rem' : '2rem', margin: 0, maxWidth: '100%' }}>
                         {faq.a}
@@ -459,6 +460,9 @@ const AppPage = () => {
       <RelatedServices currentId="app-development" isMobile={isMobile} />
       
       <style>{`
+        .te-app-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; max-width: 1000px; margin: 0 auto; align-items: stretch; }
+        @media (max-width: 1024px) { .te-app-pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .te-app-pricing-grid { grid-template-columns: 1fr; } }
         .services-grid-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
         @media (max-width: 1024px) { .services-grid-new { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .services-grid-new { grid-template-columns: 1fr; } }

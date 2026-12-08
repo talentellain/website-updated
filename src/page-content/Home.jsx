@@ -1,20 +1,65 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import NewShaderHero from '../components/NewShaderHero';
 import Services from '../components/Services';
 import ClientsSection from '../components/ClientsSection';
 import AboutSection from '../components/AboutSection';
-import SocialMediaPortfolio from '../components/SocialMediaPortfolio';
-import HomeFAQ from '../components/HomeFAQ';
-import Contact from '../components/Contact';
-import Footer from '../components/Footer';
 import { servicesData, homepageFAQs } from '../data/servicesData';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+
+const SocialMediaPortfolio = dynamic(() => import('../components/SocialMediaPortfolio'));
+const HomeFAQ = dynamic(() => import('../components/HomeFAQ'));
+const Contact = dynamic(() => import('../components/Contact'));
+const Footer = dynamic(() => import('../components/Footer'));
+
+const HOME_STYLES = `
+  .te-home-hero-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 100svh;
+  }
+
+  .te-home-portfolio-cta {
+    background: #0f1015;
+    border: 1px solid #0f1015;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 12px 32px;
+    border-radius: 30px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .te-home-portfolio-cta:hover {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 768px) {
+    .te-home-hero-sticky {
+      position: relative;
+      height: auto;
+    }
+  }
+`;
 
 const Home = () => {
-  const rawPortfolio = servicesData.find((s) => s.id === 'social-media-management')?.portfolio || [];
+  const rawPortfolio =
+    servicesData.find((s) => s.id === 'social-media-management')?.portfolio || [];
   const smmPortfolio = [
     ...rawPortfolio.filter((item) => item.orientation !== 'landscape').slice(0, 1),
     ...rawPortfolio.filter((item) => item.orientation === 'landscape').slice(0, 2),
@@ -22,9 +67,11 @@ const Home = () => {
 
   return (
     <main>
-      {/* 1. New Shader Hero with sticky overlap effect */}
+      <style dangerouslySetInnerHTML={{ __html: HOME_STYLES }} />
+
+      {/* 1. New Shader Hero with sticky overlap effect on desktop */}
       <div style={{ position: 'relative' }}>
-        <div style={{ position: 'sticky', top: 0, zIndex: 1, height: '100vh' }}>
+        <div className="te-home-hero-sticky">
           <NewShaderHero />
         </div>
 
@@ -33,7 +80,6 @@ const Home = () => {
           <Services />
         </div>
       </div>
-
 
       {/* 4. Who We Work With / Clients Wireframe Section */}
       <ClientsSection />
@@ -102,12 +148,24 @@ const Home = () => {
                 textTransform: 'uppercase',
                 lineHeight: 1.1,
                 color: '#0f1015',
-                fontFamily: "'Space Grotesk', system-ui, sans-serif",
+                fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif",
                 letterSpacing: '-0.02em',
                 margin: 0,
               }}
             >
-              Featured Production <em className="te-serif-italic" style={{ fontFamily: "'Bespoke Serif', Georgia, serif", fontStyle: 'italic', fontWeight: 400, textTransform: 'none', paddingRight: '0.06em' }}>Reels</em>
+              Featured Production{' '}
+              <em
+                className="te-serif-italic"
+                style={{
+                  fontFamily: "'Bespoke Serif', Georgia, serif",
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  textTransform: 'none',
+                  paddingRight: '0.06em',
+                }}
+              >
+                Reels
+              </em>
             </h2>
 
             <p
@@ -128,43 +186,9 @@ const Home = () => {
           <SocialMediaPortfolio portfolio={smmPortfolio} />
 
           <div style={{ marginTop: '3.5rem', display: 'flex', justifyContent: 'center' }}>
-            <Link href="/portfolio" style={{ textDecoration: 'none' }}>
-              <button
-                style={{
-                  background: '#0f1015',
-                  border: '1px solid #0f1015',
-                  boxShadow: '0 4px 15px rgba(0, 0, 0, 0.1)',
-                  padding: '12px 32px',
-                  borderRadius: '30px',
-                  color: '#ffffff',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  letterSpacing: '0.05em',
-                  textTransform: 'uppercase',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#7C3AED';
-                  e.currentTarget.style.borderColor = '#7C3AED';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(124, 58, 237, 0.3)';
-                  e.currentTarget.style.transform = 'scale(1.03)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#0f1015';
-                  e.currentTarget.style.borderColor = '#0f1015';
-                  e.currentTarget.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
-                  e.currentTarget.style.transform = 'scale(1)';
-                }}
-              >
-                <span>View Full Portfolio</span>
-                <ArrowUpRight size={16} />
-              </button>
+            <Link href="/portfolio" className="te-home-portfolio-cta">
+              <span>View Full Portfolio</span>
+              <ArrowUpRight size={16} />
             </Link>
           </div>
         </div>

@@ -85,8 +85,8 @@
   --glass: rgba(0, 0, 0, 0.02);
   --glass-border: rgba(0, 0, 0, 0.06);
 
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --heading: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --serif: 'Bespoke Serif', Georgia, serif;
   --font-serif: 'Bespoke Serif', Georgia, serif;
 
@@ -150,6 +150,16 @@ input.contact-input:-webkit-autofill:active {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 html,
@@ -335,20 +345,19 @@ h6 {
 @media (max-width: 768px) {
   .sticky-outer {
     position: relative !important;
-    min-height: 200vh;
-    margin-bottom: -100vh;
+    min-height: auto !important;
+    margin-bottom: 0 !important;
     overflow: visible !important;
   }
 
   .sticky-section {
-    position: sticky !important;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100vh;
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
     justify-content: center !important;
-    overflow: hidden;
+    overflow: visible !important;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
