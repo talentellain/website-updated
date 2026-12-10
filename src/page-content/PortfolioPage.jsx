@@ -441,145 +441,184 @@ const PORTFOLIO_STYLES = `
     opacity: 0.72;
   }
 
-  /* ── Websites Uniform Grid ── */
+  /* ── Websites Editorial Studio Gallery Grid ── */
   .te-pf-web-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    align-items: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 52px 36px;
+    align-items: start;
   }
 
   .te-pf-web-card {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .te-pf-web-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(17, 17, 20, 0.08);
-    border-color: #c4b5fd;
+  .te-pf-web-card.is-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid rgba(17, 17, 20, 0.08);
+    border-radius: 24px;
+    padding: clamp(16px, 2vw, 24px);
+    box-shadow: 0 12px 36px rgba(17, 17, 20, 0.04);
   }
 
-  .te-pf-web-thumb-btn {
+  .te-pf-web-mat {
     display: block;
+    width: 100%;
+    background-color: #ebe9e4;
+    border: 1px solid rgba(17, 17, 20, 0.06);
+    border-radius: 18px;
+    padding: clamp(12px, 1.35vw, 18px);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  }
+
+  .te-pf-web-card:hover .te-pf-web-mat {
+    background-color: #e4e1da;
+    border-color: rgba(124, 58, 237, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(17, 17, 20, 0.09);
+  }
+
+  .te-pf-web-card.is-featured .te-pf-web-mat {
+    background-color: #f2f1ed;
+    border-radius: 16px;
+  }
+
+  .te-pf-web-thumb-frame {
     position: relative;
     width: 100%;
     aspect-ratio: 21 / 10;
-    background-color: #f3f4f6;
-    border: none;
-    border-bottom: 1px solid #f0f0f2;
-    padding: 0;
+    border-radius: 10px;
     overflow: hidden;
-    cursor: pointer;
-    flex-shrink: 0;
+    background-color: #111114;
+    box-shadow: 0 8px 24px rgba(17, 17, 20, 0.1);
   }
 
   .te-pf-web-thumb-img {
     object-fit: cover;
     object-position: center top;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .te-pf-web-card:hover .te-pf-web-thumb-img {
-    transform: scale(1.015);
+    transform: scale(1.02);
   }
 
   .te-pf-web-body {
-    padding: 20px 22px 22px;
+    padding: 18px 4px 18px;
+    border-bottom: 1px solid rgba(17, 17, 20, 0.1);
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .te-pf-web-card.is-featured .te-pf-web-body {
     flex-direction: column;
-    flex: 1;
+    align-items: flex-start;
+    justify-content: center;
+    border-bottom: none;
+    padding: 12px 16px 12px 4px;
+    gap: 20px;
+  }
+
+  .te-pf-web-info {
+    min-width: 0;
   }
 
   .te-pf-web-meta {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
     font-size: 12.5px;
     line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .te-pf-web-index {
+    font-weight: 700;
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .te-pf-web-slash {
+    color: #d1d5db;
   }
 
   .te-pf-web-group {
     font-weight: 700;
     color: #7c3aed;
-  }
-
-  .te-pf-web-dot {
-    color: #d1d5db;
-  }
-
-  .te-pf-web-metric {
-    color: #6b7280;
-    font-weight: 500;
+    letter-spacing: 0.01em;
   }
 
   .te-pf-web-title-btn {
     background: none;
     border: none;
     padding: 0;
-    margin: 8px 0 6px;
+    margin: 0;
     text-align: left;
     cursor: pointer;
     font-family: inherit;
+    display: block;
   }
 
   .te-pf-web-title {
-    font-size: 19px;
-    font-weight: 700;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    font-weight: 800;
     color: #111114;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     margin: 0;
     transition: color 0.2s ease;
+  }
+
+  .te-pf-web-card.is-featured .te-pf-web-title {
+    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    letter-spacing: -0.03em;
   }
 
   .te-pf-web-title-btn:hover .te-pf-web-title {
     color: #7c3aed;
   }
 
-  .te-pf-web-summary {
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: #4b5563;
-    margin: 0 0 16px 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 45px;
-  }
-
   .te-pf-web-actions {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid #f0f0f2;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .te-pf-web-card.is-featured .te-pf-web-actions {
+    padding-top: 4px;
+    gap: 14px;
+    flex-wrap: wrap;
   }
 
   .te-pf-overview-btn {
     background: transparent;
     border: none;
-    padding: 6px 2px;
-    min-height: 38px;
+    padding: 6px 4px;
+    min-height: 40px;
     font-size: 13.5px;
     font-weight: 600;
-    color: #374151;
+    color: #52525b;
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-color: #d1d5db;
+    text-decoration-color: #d4d4d8;
     transition: color 0.2s ease, text-decoration-color 0.2s ease;
     font-family: inherit;
+    white-space: nowrap;
   }
 
   .te-pf-overview-btn:hover {
@@ -591,21 +630,21 @@ const PORTFOLIO_STYLES = `
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 38px;
-    padding: 8px 14px;
+    min-height: 40px;
+    padding: 9px 16px;
     border-radius: 9999px;
-    background-color: #f3f4f6;
-    color: #111114;
+    background-color: #111114;
+    color: #ffffff;
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
     white-space: nowrap;
   }
 
   .te-pf-visit-btn:hover {
-    background-color: #111114;
-    color: #ffffff;
+    background-color: #7c3aed;
+    transform: translateY(-1px);
   }
 
   /* ── Testimonial Band ── */
@@ -1010,8 +1049,20 @@ const PORTFOLIO_STYLES = `
   /* ── Responsive Breakpoints ── */
   @media (max-width: 1024px) {
     .te-pf-web-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 40px 26px;
+    }
+
+    .te-pf-web-card.is-featured {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 16px;
+    }
+
+    .te-pf-web-card.is-featured .te-pf-web-body {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 4px 4px;
     }
 
     .te-pf-video-landscape-grid {
@@ -1030,6 +1081,17 @@ const PORTFOLIO_STYLES = `
     }
   }
 
+  @media (max-width: 820px) {
+    .te-pf-web-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .te-pf-web-card.is-featured {
+      grid-column: auto;
+    }
+  }
+
   @media (max-width: 768px) {
     .te-pf-video-portrait-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1042,9 +1104,16 @@ const PORTFOLIO_STYLES = `
   }
 
   @media (max-width: 640px) {
-    .te-pf-web-grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
+    .te-pf-web-body,
+    .te-pf-web-card.is-featured .te-pf-web-body {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .te-pf-web-actions {
+      width: 100%;
+      justify-content: space-between;
     }
 
     .te-pf-video-landscape-grid {
@@ -1251,66 +1320,79 @@ const PortfolioPage = () => {
           </div>
 
           <div className="te-pf-web-grid">
-            {filteredWebsites.map((project, index) => (
-              <article key={project.id} className="te-pf-web-card">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject({ ...project, type: 'website' })}
-                  className="te-pf-web-thumb-btn"
-                  aria-label={`Read overview for ${project.title}`}
+            {filteredWebsites.map((project, index) => {
+              const isFeatured =
+                index === 0 &&
+                filteredWebsites.length >= 3 &&
+                filteredWebsites.length % 2 === 1;
+              const numLabel = String(index + 1).padStart(2, '0');
+
+              return (
+                <article
+                  key={project.id}
+                  className={`te-pf-web-card ${isFeatured ? 'is-featured' : ''}`}
                 >
-                  <Image
-                    src={project.image?.src || project.image}
-                    alt={`${project.title} website preview`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="te-pf-web-thumb-img"
-                    priority={index < 3}
-                  />
-                </button>
-
-                <div className="te-pf-web-body">
-                  <div className="te-pf-web-meta">
-                    <span className="te-pf-web-group">{project.group}</span>
-                    {project.metrics && (
-                      <>
-                        <span className="te-pf-web-dot" aria-hidden="true">•</span>
-                        <span className="te-pf-web-metric">{project.metrics}</span>
-                      </>
-                    )}
-                  </div>
-
                   <button
                     type="button"
                     onClick={() => setSelectedProject({ ...project, type: 'website' })}
-                    className="te-pf-web-title-btn"
+                    className="te-pf-web-mat"
+                    aria-label={`View details for ${project.title}`}
                   >
-                    <h3 className="te-pf-web-title">{project.title}</h3>
+                    <div className="te-pf-web-thumb-frame">
+                      <Image
+                        src={project.image?.src || project.image}
+                        alt={`${project.title} website preview`}
+                        fill
+                        sizes={
+                          isFeatured
+                            ? '(max-width: 1024px) 100vw, 760px'
+                            : '(max-width: 820px) 100vw, 50vw'
+                        }
+                        className="te-pf-web-thumb-img"
+                        priority={index < 3}
+                      />
+                    </div>
                   </button>
 
-                  <p className="te-pf-web-summary">{project.summary}</p>
+                  <div className="te-pf-web-body">
+                    <div className="te-pf-web-info">
+                      <div className="te-pf-web-meta">
+                        <span className="te-pf-web-index">{numLabel}</span>
+                        <span className="te-pf-web-slash" aria-hidden="true">/</span>
+                        <span className="te-pf-web-group">{project.group}</span>
+                      </div>
 
-                  <div className="te-pf-web-actions">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject({ ...project, type: 'website' })}
-                      className="te-pf-overview-btn"
-                    >
-                      Read Overview
-                    </button>
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="te-pf-visit-btn"
-                    >
-                      <span>Visit Website</span>
-                      <ArrowUpRight size={15} strokeWidth={2.2} />
-                    </a>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject({ ...project, type: 'website' })}
+                        className="te-pf-web-title-btn"
+                      >
+                        <h3 className="te-pf-web-title">{project.title}</h3>
+                      </button>
+                    </div>
+
+                    <div className="te-pf-web-actions">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject({ ...project, type: 'website' })}
+                        className="te-pf-overview-btn"
+                      >
+                        Details
+                      </button>
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="te-pf-visit-btn"
+                      >
+                        <span>Visit Site</span>
+                        <ArrowUpRight size={15} strokeWidth={2.2} />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1439,7 +1521,7 @@ const PortfolioPage = () => {
                   <span className="te-pf-modal-cat">
                     {selectedProject.type === 'video'
                       ? selectedProject.displayCategory
-                      : `${selectedProject.group}${selectedProject.metrics ? ` • ${selectedProject.metrics}` : ''}`}
+                      : selectedProject.group}
                   </span>
                   <h3 className="te-pf-modal-heading">
                     {selectedProject.displayTitle || selectedProject.title}
