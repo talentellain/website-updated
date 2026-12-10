@@ -13,6 +13,30 @@ import k72Img from '../assets/K72.png';
 
 const WEBSITE_PROJECTS = [
   {
+    id: 16,
+    title: 'Genista Inn',
+    group: 'Brand & Creative',
+    image: '/projects/genista-inn.jpg',
+    link: 'https://genista-main.vercel.app/',
+    metrics: 'Luxury Hospitality',
+    summary: 'A refined luxury hotel and resort website showcasing premium suites, fine dining, and seamless guest inquiries.',
+    challenge: 'Genista Inn needed an elevated online presence that captures the warmth and elegance of a boutique luxury resort while making rooms and dining easy for guests to explore.',
+    solution: 'We designed an editorial hospitality website featuring immersive photography, clear suite highlights, and effortless booking and inquiry pathways across desktop and mobile.',
+    deliverables: ['Hospitality Website', 'Room & Dining Showcase', 'Mobile Booking UX'],
+  },
+  {
+    id: 17,
+    title: 'FARMNUS',
+    group: 'Business & Corporate',
+    image: '/projects/farm-n-us.png',
+    link: 'https://farm-n-us.vercel.app/',
+    metrics: 'Agri-Land Platform',
+    summary: 'A modern agricultural platform helping individuals and families turn land into productive, living farms.',
+    challenge: 'FARMNUS wanted an approachable, trustworthy website that explains end-to-end farm development clearly for both first-time landowners and families.',
+    solution: 'We crafted a clean, nature-forward digital platform with clear step-by-step explanations, visual storytelling, and straightforward inquiry flows.',
+    deliverables: ['Website Design', 'Clear Service Flow', 'Lead Generation'],
+  },
+  {
     id: 1,
     title: 'Symetra Main',
     group: 'Business & Corporate',
