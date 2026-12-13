@@ -13,9 +13,45 @@ import k72Img from '../assets/K72.png';
 
 const WEBSITE_PROJECTS = [
   {
+    id: 21,
+    title: 'Merrow',
+    group: 'Products',
+    image: '/projects/merrow.jpg',
+    link: 'https://ostreal.vercel.app/',
+    metrics: 'Ambient Hardware',
+    summary: 'A minimalist product website for an ambient voice capture device built for meetings and field notes.',
+    challenge: 'Merrow needed a crisp, trustworthy product flagship capable of explaining on-device acoustic hardware and workflow syncing without overwhelming visitors.',
+    solution: 'We designed an uncluttered technical showcase with capture analytics previews, clear hardware specs, and direct unit reservation flows.',
+    deliverables: ['Product Website', 'Specs & UI Showcase', 'Reservation Flow'],
+  },
+  {
+    id: 20,
+    title: 'Saltline Builders',
+    group: 'Real Estate',
+    image: '/projects/satline-real-estate.jpg',
+    link: 'https://satline-real-estate.vercel.app/',
+    metrics: 'Coastal Architecture',
+    summary: 'An editorial residential architecture and custom home builders website designed for coastal living.',
+    challenge: 'Saltline Builders needed a calm, tactile online flagship that communicates craftsmanship, natural materials, and architectural process to custom-home clients.',
+    solution: 'We designed an uncluttered coastal architectural showcase with clear process stages, service breakdowns, completed projects, and effortless quote requests.',
+    deliverables: ['Architecture Website', 'Process & Project Showcase', 'Quote Request Flow'],
+  },
+  {
+    id: 19,
+    title: 'Solaria Studio',
+    group: 'Studio',
+    image: '/projects/solaria-studio.jpg',
+    link: 'https://video-shoot-agency-kkgl.vercel.app/',
+    metrics: 'Video Production Studio',
+    summary: 'An editorial video production studio website built to showcase brand films, reels, and motion campaigns.',
+    challenge: 'Solaria Studio needed a warm, memorable creative flagship that puts their reels and commercial film work front and center for brand clients.',
+    solution: 'We designed an editorial studio showcase pairing expressive typography, fast video-reel browsing, and direct project inquiry paths.',
+    deliverables: ['Studio Website', 'Reel & Film Showcase', 'Editorial Design'],
+  },
+  {
     id: 18,
     title: 'Verane Skyline',
-    group: 'Brand & Creative',
+    group: 'Real Estate',
     image: '/projects/skyline-homes.jpg',
     link: 'https://skylines-homes.vercel.app/',
     metrics: 'Luxury Real Estate',
@@ -27,7 +63,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 16,
     title: 'Genista Inn',
-    group: 'Brand & Creative',
+    group: 'Hotels & Restaurants',
     image: '/projects/genista-inn.jpg',
     link: 'https://genista-main.vercel.app/',
     metrics: 'Luxury Hospitality',
@@ -39,7 +75,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 17,
     title: 'FARMNUS',
-    group: 'Business & Corporate',
+    group: 'Professional Business',
     image: '/projects/farm-n-us.png',
     link: 'https://farm-n-us.vercel.app/',
     metrics: 'Agri-Land Platform',
@@ -51,7 +87,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 1,
     title: 'Symetra Main',
-    group: 'Business & Corporate',
+    group: 'Products',
     image: '/projects/image copy.png',
     link: 'https://www.simetratech.com',
     metrics: '+40% Conversion',
@@ -63,7 +99,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 2,
     title: 'Velora Artisan',
-    group: 'E-Commerce',
+    group: 'Products',
     image: '/projects/velora.jpg',
     link: 'https://vellora-bdhj.vercel.app/',
     metrics: '3D Product Experience',
@@ -75,7 +111,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 3,
     title: 'Zobiit',
-    group: 'Business & Corporate',
+    group: 'Real Estate',
     image: '/projects/zobiit.png',
     link: 'https://www.zobiit.com/',
     metrics: '2M+ Monthly Views',
@@ -87,7 +123,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 4,
     title: 'Brand R.Comm',
-    group: 'Business & Corporate',
+    group: 'Professional Business',
     image: '/projects/brandrcomm.jpg',
     link: 'https://www.brandrcomm.com/',
     metrics: 'Agri Summit 2026',
@@ -99,7 +135,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 5,
     title: 'EcoServeDev',
-    group: 'Business & Corporate',
+    group: 'Professional Business',
     image: '/thubnail-website/image copy 2.png',
     link: 'https://www.ecoservedev.org/homepage',
     metrics: '+200% Donations',
@@ -111,7 +147,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 6,
     title: 'Trenvity',
-    group: 'Brand & Creative',
+    group: 'Studio',
     image: '/thubnail-website/image copy.png',
     link: 'https://trenvity.vercel.app/',
     metrics: 'Awwwards Nominee',
@@ -123,7 +159,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 7,
     title: 'One Piece OG',
-    group: 'E-Commerce',
+    group: 'Products',
     image: '/thubnail-website/image.png',
     link: 'https://one-piece-og.vercel.app/',
     metrics: '3x Sales Growth',
@@ -135,7 +171,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 8,
     title: 'Snail Integral',
-    group: 'Business & Corporate',
+    group: 'Professional Business',
     image: '/projects/snailintegral.jpg',
     link: 'https://www.snailintegral.com/',
     metrics: '60+ Brand Clients',
@@ -147,7 +183,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 9,
     title: 'Thrifty Clothing',
-    group: 'E-Commerce',
+    group: 'Products',
     image: '/projects/image.png',
     link: 'https://thrifty-clothing-frontend.vercel.app/home',
     metrics: '+55% Cart Value',
@@ -159,7 +195,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 10,
     title: 'K27 Animation',
-    group: 'Brand & Creative',
+    group: 'Studio',
     image: k72Img,
     link: 'https://react-animated-web-l9i8.vercel.app/',
     metrics: 'Complete Rebrand',
@@ -171,7 +207,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 11,
     title: 'Adidas Concept',
-    group: 'Brand & Creative',
+    group: 'Creative',
     image: '/projects/addidas.png',
     link: 'https://addidas-animated.vercel.app/',
     metrics: 'Motion Concept',
@@ -183,7 +219,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 12,
     title: 'One Piece',
-    group: 'E-Commerce',
+    group: 'Products',
     image: onepieceImg,
     link: 'https://one-piece-eight-henna.vercel.app/',
     metrics: '99/100 Speed Score',
@@ -195,7 +231,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 13,
     title: 'Astro Portfolio',
-    group: 'Brand & Creative',
+    group: 'Creative',
     image: '/projects/astro-portfolio.png',
     link: 'https://astro-portfolio-opal-ten.vercel.app/',
     metrics: '10k+ Visitors',
@@ -207,7 +243,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 14,
     title: 'Ring Portfolio',
-    group: 'Brand & Creative',
+    group: 'Creative',
     image: '/projects/rig.png',
     link: 'https://ring-portfolio.vercel.app/',
     metrics: 'Luxury UI Design',
@@ -219,7 +255,7 @@ const WEBSITE_PROJECTS = [
   {
     id: 15,
     title: 'Digniteq',
-    group: 'Business & Corporate',
+    group: 'Professional Business',
     image: '/projects/digniteq.png',
     link: 'https://www.digniteq.in',
     metrics: 'B2B Growth',
@@ -232,9 +268,12 @@ const WEBSITE_PROJECTS = [
 
 const WEBSITE_FILTER_GROUPS = [
   'All Websites',
-  'Business & Corporate',
-  'E-Commerce',
-  'Brand & Creative',
+  'Real Estate',
+  'Studio',
+  'Hotels & Restaurants',
+  'Products',
+  'Professional Business',
+  'Creative',
 ];
 
 const VIDEO_CATEGORY_MAP = {
@@ -1335,8 +1374,8 @@ const PortfolioPage = () => {
             {filteredWebsites.map((project, index) => {
               const isFeatured =
                 index === 0 &&
-                filteredWebsites.length >= 3 &&
-                filteredWebsites.length % 2 === 1;
+                (filteredWebsites.length === 1 ||
+                  (filteredWebsites.length >= 3 && filteredWebsites.length % 2 === 1));
               const numLabel = String(index + 1).padStart(2, '0');
 
               return (
