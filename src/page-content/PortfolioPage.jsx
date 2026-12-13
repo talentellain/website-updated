@@ -13,6 +13,18 @@ import k72Img from '../assets/K72.png';
 
 const WEBSITE_PROJECTS = [
   {
+    id: 18,
+    title: 'Verane Skyline',
+    group: 'Brand & Creative',
+    image: '/projects/skyline-homes.jpg',
+    link: 'https://skylines-homes.vercel.app/',
+    metrics: 'Luxury Real Estate',
+    summary: 'A luxury residential real estate platform showcasing harbor-view sky suites, villas, and property tours.',
+    challenge: 'Verane needed a high-trust digital flagship for investors and homebuyers to explore premium sky suites, garden villas, and architectural residences with ease.',
+    solution: 'We crafted a sleek, editorial real estate experience combining panoramic visuals, clear property navigation, and effortless advisor inquiry pathways.',
+    deliverables: ['Real Estate Platform', 'Property Showcase', 'Investor Inquiry UX'],
+  },
+  {
     id: 16,
     title: 'Genista Inn',
     group: 'Brand & Creative',
