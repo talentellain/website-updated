@@ -13,6 +13,18 @@ import k72Img from '../assets/K72.png';
 
 const WEBSITE_PROJECTS = [
   {
+    id: 22,
+    title: 'Kinetra',
+    group: 'Studio',
+    image: '/projects/kinetra.jpg',
+    link: 'https://glaze-main-dusky.vercel.app/',
+    metrics: 'Cinema Studio',
+    summary: 'A programmable cinema studio platform designed for teams building film, shaders, and motion presets.',
+    challenge: 'Kinetra needed a bold, approachable online flagship that pairs tactile 3D storytelling with clear pathways to explore presets and launch the studio.',
+    solution: 'We built a sleek dark-mode studio showcase highlighting visual accents, pricing transparency, and instant onboarding.',
+    deliverables: ['Studio Website', '3D Visual Direction', 'Onboarding Flow'],
+  },
+  {
     id: 21,
     title: 'Merrow',
     group: 'Products',
